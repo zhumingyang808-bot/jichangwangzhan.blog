@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+
+const TOOLS = [
+  {
+    slug: 'cost-per-gb',
+    title: '每 GB 流量真实成本计算器',
+    badge: '成本核算',
+    desc: '输入任意套餐的实付价格、计费周期与流量配额，即时得出每 GB 单价与月均开销，并与全站 30 家品牌基线对比。',
+  },
+  {
+    slug: 'cycle-breakeven',
+    title: '月付 vs 年付 vs 永久不限时回本计算器',
+    badge: '周期决策',
+    desc: '根据您的每月实际用网量，对比连续月付、年付包与一次性永久流量包在 6 个月、12 个月、24 个月内的总花费。',
+  },
+  {
+    slug: 'traffic-estimator',
+    title: '个人月度代理流量需求估算器',
+    badge: '用量预估',
+    desc: '按每天观看高清视频时长、AI 工具对话频次、网页检索与云同步需求，测算您每月需要 50GB、100GB 还是 300GB 套餐。',
+  },
+  {
+    slug: 'multiplier-calc',
+    title: '机场节点倍率与实际扣费计算器',
+    badge: '倍率换算',
+    desc: '输入套餐总流量与节点倍率（如 0.5x、1x、2x、3x），计算实际可用流量上限与单 GB 有效成本变化。',
+  },
+];
+---
+
+<BaseLayout
+  title="机场流量与套餐成本计算工具中心（4 款实用计算器）- 机场网站"
+  description="提供每 GB 成本计算器、月付年付永久包回本计算器、月度流量需求估算器与节点倍率扣费计算器，用数据辅助机场套餐选择。"
+  canonical="/tools/"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '实用工具' }]} />
+
+    <header class="page-header">
+      <span class="kicker">CALCULATION TOOLS · 4 款决策工具</span>
+      <h1>机场流量与套餐成本计算工具</h1>
+      <p class="lead">
+        购买机场套餐前先量化自己的流量消耗与真实单价，避免因买大浪费或买小频繁超额。所有计算均在本地浏览器完成，不收集任何个人数据。
+      </p>
+    </header>
+
+    <div class="tools-grid">
+      {TOOLS.map((tool) => (
+        <article class="card tool-card">
+          <span class="badge badge-orange">{tool.badge}</span>
+          <h2>
+            <a href={`/tools/${tool.slug}/`}>{tool.title}</a>
+          </h2>
+          <p>{tool.desc}</p>
+          <a href={`/tools/${tool.slug}/`} class="btn btn-dark btn-sm">打开工具 →</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap {
+    padding: 28px 20px 52px;
+  }
+  .page-header {
+    margin-bottom: 24px;
+  }
+  .page-header h1 {
+    margin: 10px 0 8px;
+    font-size: clamp(24px, 3vw, 34px);
+  }
+  .lead {
+    margin: 0;
+    color: var(--ink-secondary);
+    max-width: 72ch;
+  }
+  .tools-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 768px) {
+    .tools-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .tool-card {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .tool-card h2 {
+    margin: 0;
+    font-size: 20px;
+  }
+  .tool-card h2 a:hover {
+    color: var(--accent-orange-hover);
+    text-decoration: underline;
+  }
+  .tool-card p {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: 14px;
+  }
+  .tool-card .btn {
+    margin-top: auto;
+  }
+</style>

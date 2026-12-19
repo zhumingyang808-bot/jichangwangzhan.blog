@@ -1,0 +1,1533 @@
+[
+  {
+    "id": "kuaili",
+    "slug": "kuaili",
+    "name": "快狸",
+    "rank": 1,
+    "isTopSix": true,
+    "established": "2023",
+    "affiliateUrl": "https://aolaiyun01.kuailiaff.com/#/?code=OYKzjZdm",
+    "couponCode": "kl888",
+    "couponNote": "使用优惠码 kl888 可享指定套餐 8 折参考优惠，具体适用范围以结算页面为准",
+    "entryPrice": 17.6,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 150,
+    "tagline": "面向极客、跨境电商、设计师及外贸企业的新一代网络加速服务商，支持 VLESS 与 IEPL 专线及多类永久、年付方案。",
+    "highlights": [
+      "VLESS 协议与 IEPL / IPLC 专线架构",
+      "覆盖 60+ 节点，含香港×20、台湾×10、日本×10、新加坡×10、美国×10 等",
+      "全节点 1 倍倍率，晚高峰不限速",
+      "不限制同时在线客户端数量，支持自研客户端",
+      "流媒体与主流 AI 工具全解锁支持"
+    ],
+    "protocols": ["VLESS", "Trojan"],
+    "lineType": "IEPL 专线 / IPLC 专线",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国", "马来西亚", "英国", "法国", "德国", "土耳其", "泰国", "巴西"],
+    "nodeCount": "60+",
+    "deviceLimit": "不限设备数量",
+    "streamingSupport": "Netflix、Disney+、TikTok 等常见流媒体",
+    "aiSupport": "ChatGPT、Gemini 等常见 AI 工具",
+    "clients": ["自研客户端", "Clash Verge Rev", "Mihomo Party", "Shadowrocket", "Sing-box"],
+    "plans": [
+      {
+        "id": "kuaili-xiaoli",
+        "name": "小狸基础版",
+        "cycle": "monthly",
+        "originalPrice": 22,
+        "price": 17.6,
+        "trafficGb": 150,
+        "resetRule": "每 30 天自动刷新",
+        "multiplier": "1x",
+        "deviceLimit": "不限",
+        "note": "8折参考价 ¥17.60/月（原价 ¥22/月），支持月/季/半年/年付"
+      },
+      {
+        "id": "kuaili-lingli",
+        "name": "灵狸标准版",
+        "cycle": "monthly",
+        "originalPrice": 35,
+        "price": 28,
+        "trafficGb": 300,
+        "resetRule": "每 30 天自动刷新",
+        "multiplier": "1x",
+        "deviceLimit": "不限",
+        "note": "8折参考价 ¥28/月（原价 ¥35/月）"
+      },
+      {
+        "id": "kuaili-tianli",
+        "name": "天狸顶配版",
+        "cycle": "monthly",
+        "originalPrice": 130,
+        "price": 104,
+        "trafficGb": 1000,
+        "resetRule": "每 30 天自动刷新",
+        "multiplier": "1x",
+        "deviceLimit": "不限",
+        "note": "8折参考价 ¥104/月（原价 ¥130/月），1TB 大流量"
+      },
+      {
+        "id": "kuaili-senli",
+        "name": "森狸轻量年付",
+        "cycle": "yearly",
+        "originalPrice": 120,
+        "price": 96,
+        "trafficGb": 66,
+        "resetRule": "每 30 天自动刷新 66GB",
+        "multiplier": "1x",
+        "deviceLimit": "不限",
+        "note": "8折参考价 ¥96/年（原价 ¥120/年），折合 ¥8/月"
+      },
+      {
+        "id": "kuaili-liwang-100g",
+        "name": "狸王永久不限时 100G",
+        "cycle": "one-time",
+        "originalPrice": 99,
+        "price": 79.2,
+        "trafficGb": 100,
+        "resetRule": "一次性总流量，不按月重置",
+        "multiplier": "1x",
+        "deviceLimit": "不限",
+        "note": "全 IPLC 专线，原价 ¥99，8折参考价 ¥79.20（优惠码适用以结算页为准）"
+      },
+      {
+        "id": "kuaili-liwang-300g",
+        "name": "狸王永久不限时 300G",
+        "cycle": "one-time",
+        "originalPrice": 296,
+        "price": 236.8,
+        "trafficGb": 300,
+        "resetRule": "一次性总流量，不按月重置",
+        "multiplier": "1x",
+        "deviceLimit": "不限",
+        "note": "全 IPLC 专线，原价 ¥296，8折参考价 ¥236.80（优惠码适用以结算页为准）"
+      },
+      {
+        "id": "kuaili-us-residential",
+        "name": "快狸美国静态家宽定制",
+        "cycle": "custom",
+        "originalPrice": 700,
+        "price": 560,
+        "trafficGb": 500,
+        "resetRule": "支持流量重置（重置享 8 折）",
+        "multiplier": "1x",
+        "deviceLimit": "不限",
+        "note": "美国静态住宅 IP，页面标价 ¥700（8折参考 ¥560），具体计费周期以结算页为准"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "小狸折后价 ¥17.60/月、森狸年付 ¥96/年、狸王永久包 ¥79.20 起", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "jilianyun",
+    "slug": "jilianyun",
+    "name": "极连云",
+    "rank": 2,
+    "isTopSix": true,
+    "established": "未公开披露",
+    "affiliateUrl": "https://haozevpn02.jlyvipaff.com/#/?code=PeduYWnr",
+    "couponCode": "JLY888",
+    "couponNote": "提供专属优惠码 JLY888（资料亦见小写 jly888），具体折扣以结算页面为准",
+    "entryPrice": 18,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 100,
+    "tagline": "提供高性价比月付入门方案与大容量不限时流量包的综合加速服务，兼顾日常订阅与长期储备需求。",
+    "highlights": [
+      "入门月付 ¥18/月含 100GB 流量",
+      "提供 600GB 大容量不限时一次性套餐",
+      "支持常用 Clash / Shadowrocket / Sing-box 订阅导入",
+      "提供专属优惠码 JLY888"
+    ],
+    "protocols": ["Trojan", "Shadowsocks / VLESS（以订阅下发为准）"],
+    "lineType": "中转与专线混合（以节点列表为准）",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "支持主流海外流媒体（以实际节点为准）",
+    "aiSupport": "支持常见 AI 工具访问",
+    "clients": ["Clash Verge Rev", "Mihomo Party", "Shadowrocket", "FlClash"],
+    "plans": [
+      {
+        "id": "jilianyun-entry",
+        "name": "极连云入门月付",
+        "cycle": "monthly",
+        "originalPrice": 18,
+        "price": 18,
+        "trafficGb": 100,
+        "resetRule": "按月周期重置",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥18/月 · 100GB 流量"
+      },
+      {
+        "id": "jilianyun-onetime-600g",
+        "name": "极连云 · 不限时套餐",
+        "cycle": "one-time",
+        "originalPrice": 399,
+        "price": 399,
+        "trafficGb": 600,
+        "resetRule": "一次性不限时（月流量配额 600GB）",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥399.00/一次性 · 600GB"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录入门月付 ¥18/100GB 与不限时 ¥399/600GB", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "guangnianti",
+    "slug": "guangnianti",
+    "name": "光年梯",
+    "rank": 3,
+    "isTopSix": true,
+    "established": "未公开披露",
+    "affiliateUrl": "https://1579.gntaff.com/#/?code=PzvG9uPl",
+    "couponCode": "GNT80",
+    "couponNote": "提供专属优惠码 GNT80（资料亦见 gnt80），具体适用套餐以结算页面为准",
+    "entryPrice": 18,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 110,
+    "tagline": "主打轻量年付限时包与均衡月付套餐，适合注重长期低成本与稳定日常连接的用户。",
+    "highlights": [
+      "月付入门 ¥18/月含 110GB 流量",
+      "年付限时套餐 ¥89/年，每月 50GB 流量（折合 ¥7.42/月）",
+      "提供专属优惠码 GNT80",
+      "支持主流第三方代理客户端"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "中转与优化线路（以节点列表为准）",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "支持主流海外流媒体",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Mihomo Party", "Shadowrocket", "v2rayN"],
+    "plans": [
+      {
+        "id": "guangnianti-monthly",
+        "name": "光年梯月付基础版",
+        "cycle": "monthly",
+        "originalPrice": 18,
+        "price": 18,
+        "trafficGb": 110,
+        "resetRule": "按月周期重置",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥18/月 · 110GB"
+      },
+      {
+        "id": "guangnianti-yearly",
+        "name": "光年梯年付限时套餐",
+        "cycle": "yearly",
+        "originalPrice": 89,
+        "price": 89,
+        "trafficGb": 50,
+        "resetRule": "按月重置 50GB（年付周期）",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥89.00/年 · 每月 50GB（折合 ¥7.42/月）"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录月付 ¥18/110GB 与年付 ¥89/50GB/月", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "dalaoyun",
+    "slug": "dalaoyun",
+    "name": "大佬云",
+    "rank": 4,
+    "isTopSix": true,
+    "established": "未公开披露",
+    "affiliateUrl": "https://liu01.dalaoyunaff.com/#/?code=2t5G89x2",
+    "couponCode": "dly88",
+    "couponNote": "提供专属优惠码 dly88，适用范围以结算页面显示为准",
+    "entryPrice": 19.9,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 100,
+    "tagline": "提供 ¥19.9 月付入门与 ¥268 专线独享终身通道方案，强调晚高峰平滑切换体验。",
+    "highlights": [
+      "入门套餐 ¥19.9/月起",
+      "提供 ¥268.00 一次性专线独享通道方案",
+      "强调独立高速专线与晚高峰平滑切换",
+      "支持优惠码 dly88"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "独立高速专线通道",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "支持常见流媒体访问",
+    "aiSupport": "支持常见 AI 工具访问",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "Sing-box", "v2rayN"],
+    "plans": [
+      {
+        "id": "dalaoyun-entry",
+        "name": "大佬云入门套餐",
+        "cycle": "monthly",
+        "originalPrice": 19.9,
+        "price": 19.9,
+        "trafficGb": 100,
+        "resetRule": "按月周期重置（具体流量以官网套餐页为准）",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥19.9/月起"
+      },
+      {
+        "id": "dalaoyun-vip-lifetime",
+        "name": "大佬 · 专线独享套餐",
+        "cycle": "one-time",
+        "originalPrice": 268,
+        "price": 268,
+        "trafficGb": 0,
+        "resetRule": "一次性 ¥268.00 终身（具体流量配额以购买页为准）",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "独立高速专线通道，一次 ¥268.00 终身"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录入门 ¥19.9/月与专线独享 ¥268 一次性方案", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "guangsuyun",
+    "slug": "guangsuyun",
+    "name": "光速云",
+    "rank": 5,
+    "isTopSix": true,
+    "established": "未公开披露",
+    "affiliateUrl": "https://mdlky.gsyaff.com/#/?code=vEef8x6o",
+    "couponCode": "",
+    "couponNote": "当前暂无公开优惠码",
+    "entryPrice": 17,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 110,
+    "tagline": "以 ¥17/月 110GB 的高性价比入门月付及 ¥147 一次性 247GB 永久包为特色。",
+    "highlights": [
+      "低门槛月付 ¥17/月 110GB 流量",
+      "特色 147 斯诺克一次性永久套餐含 247GB 流量",
+      "无复杂优惠码门槛，直接标价清晰"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "优化中转线路（以节点列表为准）",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "支持常见流媒体",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Mihomo Party", "Shadowrocket", "v2rayN"],
+    "plans": [
+      {
+        "id": "guangsuyun-monthly",
+        "name": "光速云基础月付",
+        "cycle": "monthly",
+        "originalPrice": 17,
+        "price": 17,
+        "trafficGb": 110,
+        "resetRule": "按月周期重置",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥17/月 · 110GB"
+      },
+      {
+        "id": "guangsuyun-snooker-247",
+        "name": "147 斯诺克一次性永久套餐",
+        "cycle": "one-time",
+        "originalPrice": 147,
+        "price": 147,
+        "trafficGb": 247,
+        "resetRule": "一次性永久不限时",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥147/一次性 · 247GB"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录月付 ¥17/110GB 与永久包 ¥147/247GB", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "muguangjiasu",
+    "slug": "muguangjiasu",
+    "name": "暮光加速",
+    "rank": 6,
+    "isTopSix": true,
+    "established": "未公开披露",
+    "affiliateUrl": "https://varnexa.twilightaff.com/#/?code=hQ6chyv1",
+    "couponCode": "",
+    "couponNote": "当前暂无公开优惠码",
+    "entryPrice": 20,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 100,
+    "tagline": "简洁标准化的月付加速服务，基础套餐定价 ¥20.00/月，适合稳定日常网页与工具访问。",
+    "highlights": [
+      "基础套餐统一定价 ¥20.00/月",
+      "支持标准订阅链接导入各类主流客户端",
+      "结构清晰，适合作为主力或备用线路"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "中转加速线路（以节点列表为准）",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际标注为准",
+    "aiSupport": "支持常见 AI 服务访问",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "Sing-box", "v2rayN"],
+    "plans": [
+      {
+        "id": "muguang-basic",
+        "name": "暮光加速基础套餐",
+        "cycle": "monthly",
+        "originalPrice": 20,
+        "price": 20,
+        "trafficGb": 100,
+        "resetRule": "按月周期重置（具体流量以官网页面为准）",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥20.00/月"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录基础套餐 ¥20.00/月", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "xingdaomeng",
+    "slug": "xingdaomeng",
+    "name": "星岛梦",
+    "rank": 7,
+    "isTopSix": false,
+    "established": "六年老牌",
+    "affiliateUrl": "https://kfccbb.xingdaomeng.com/#/?code=lzOA8uny",
+    "couponCode": "nmw888",
+    "couponNote": "新人注册 9 折优惠码 nmw888",
+    "entryPrice": 25,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 150,
+    "tagline": "运营六年老牌服务商，采用企业级内网专线，套餐种类丰富，支持不限时方案与多平台解锁。",
+    "highlights": [
+      "六年老牌稳定运营背景",
+      "企业级内网专线传输",
+      "套餐种类丰富，同时支持不限时流量包",
+      "流媒体与海外服务解锁丰富，新人注册 9 折（nmw888）"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "企业级内网专线",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "解锁丰富，覆盖主流海外流媒体",
+    "aiSupport": "支持主流 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "Mihomo Party", "v2rayN"],
+    "plans": [
+      {
+        "id": "xingdaomeng-150g",
+        "name": "星岛梦 · 超量 150G",
+        "cycle": "monthly",
+        "originalPrice": 25,
+        "price": 25,
+        "trafficGb": 150,
+        "resetRule": "按月周期重置",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥25.00/月 · 150GB，新人可使用 nmw888 享 9 折"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录超量 150G ¥25.00/月及优惠码 nmw888", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "weituyun",
+    "slug": "weituyun",
+    "name": "唯兔云",
+    "rank": 8,
+    "isTopSix": false,
+    "established": "2020",
+    "affiliateUrl": "https://fast.v2yunvipaff.com/#/?code=NGLIDY3a",
+    "couponCode": "",
+    "couponNote": "当前暂无公开优惠码",
+    "entryPrice": 24.9,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 120,
+    "tagline": "2020 年起运营的 VLESS 协议服务商，提供 60+ 节点覆盖、三网优化与智能负载均衡。",
+    "highlights": [
+      "2020 年上线运营，历史较久",
+      "采用 VLESS 协议，支持智能负载均衡",
+      "节点覆盖 60+，针对三网进行优化"
+    ],
+    "protocols": ["VLESS"],
+    "lineType": "三网优化与智能负载均衡",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国", "欧洲多地"],
+    "nodeCount": "60+",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际支持为准",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "Sing-box", "v2rayN"],
+    "plans": [
+      {
+        "id": "weituyun-normal",
+        "name": "唯兔云 · 普通版",
+        "cycle": "monthly",
+        "originalPrice": 24.9,
+        "price": 24.9,
+        "trafficGb": 120,
+        "resetRule": "按月周期重置（具体流量以官网套餐页为准）",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥24.90/月"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录唯兔云普通版 ¥24.90/月", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "zhuguangyun",
+    "slug": "zhuguangyun",
+    "name": "逐光云",
+    "rank": 9,
+    "isTopSix": false,
+    "established": "未公开披露",
+    "affiliateUrl": "https://yp76688.kosingaff.com/#/register?code=KJxZyDig",
+    "couponCode": "kxy80",
+    "couponNote": "提供优惠码 kxy80，适用范围以结算页面为准",
+    "entryPrice": 15,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 150,
+    "tagline": "主打 ¥15/月 150GB 超高性价比入门月付套餐，每 GB 折合仅 ¥0.10。",
+    "highlights": [
+      "入门套餐仅 ¥15/月含 150GB 流量",
+      "折合每 GB 成本低至 ¥0.10",
+      "提供优惠码 kxy80"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "中转加速线路（以节点列表为准）",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际标注为准",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "v2rayN"],
+    "plans": [
+      {
+        "id": "zhuguangyun-entry",
+        "name": "逐光云基础月付",
+        "cycle": "monthly",
+        "originalPrice": 15,
+        "price": 15,
+        "trafficGb": 150,
+        "resetRule": "按月周期重置",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥15/月 · 150GB"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录基础月付 ¥15/150GB", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "feimao",
+    "slug": "feimao",
+    "name": "飞猫",
+    "rank": 10,
+    "isTopSix": false,
+    "established": "2023",
+    "affiliateUrl": "https://flycat1.flycatvipaff.cc//#/?code=8WRuZkm8",
+    "couponCode": "flycat888",
+    "couponNote": "提供专属优惠码 flycat888",
+    "entryPrice": 25,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 150,
+    "tagline": "2023 年开业的 IEPL 专线机场，主打性价比小包与客服辅助订阅导入体验。",
+    "highlights": [
+      "2023 年开业，采用 IEPL 专线",
+      "星耀版 ¥25.00/月含 150GB 流量",
+      "支持订阅导入（需联系在线客服）",
+      "提供优惠码 flycat888"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "IEPL 专线",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际支持为准",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "Sing-box"],
+    "plans": [
+      {
+        "id": "feimao-xingyao",
+        "name": "飞猫 · 星耀版",
+        "cycle": "monthly",
+        "originalPrice": 25,
+        "price": 25,
+        "trafficGb": 150,
+        "resetRule": "按月周期重置",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥25.00/月 · 150GB，IEPL 专线"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录星耀版 ¥25.00/150GB", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "edgenova",
+    "slug": "edgenova",
+    "name": "edgenova",
+    "rank": 11,
+    "isTopSix": false,
+    "established": "未公开披露",
+    "affiliateUrl": "https://everett7623.edgenovaaff.cc/#/register?code=tT3McfnN",
+    "couponCode": "xk808",
+    "couponNote": "提供优惠码 xk808，具体适用范围以结算页面为准",
+    "entryPrice": 20,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 100,
+    "tagline": "定位简洁的 ¥20/月 100GB 标准月付方案，支持专属优惠码 xk808。",
+    "highlights": [
+      "入门月付 ¥20/月含 100GB 流量",
+      "提供专属优惠码 xk808",
+      "注册与订阅流程直接清晰"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "中转加速线路",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际支持为准",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "v2rayN"],
+    "plans": [
+      {
+        "id": "edgenova-entry",
+        "name": "edgenova 基础月付",
+        "cycle": "monthly",
+        "originalPrice": 20,
+        "price": 20,
+        "trafficGb": 100,
+        "resetRule": "按月周期重置",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥20/月 · 100GB"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录基础月付 ¥20/100GB 与优惠码 xk808", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "u1s1",
+    "slug": "u1s1",
+    "name": "U1S1",
+    "rank": 12,
+    "isTopSix": false,
+    "established": "未公开披露",
+    "affiliateUrl": "https://pkdj7.vipaff.cc/#/?code=WmE30CMh",
+    "couponCode": "",
+    "couponNote": "当前暂无公开优惠码",
+    "entryPrice": 168,
+    "entryCycle": "one-time",
+    "entryTrafficGb": 288,
+    "tagline": "主打 ¥168.00 一次性 288GB 不限时流量包，适合低频或备用流量储备场景。",
+    "highlights": [
+      "一次性不限时包 ¥168.00 含 288GB 流量",
+      "折合每 GB 约 ¥0.58，无月度续费压力",
+      "适合间歇性使用与多线路备用"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "中转加速线路",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际支持为准",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "Sing-box"],
+    "plans": [
+      {
+        "id": "u1s1-onetime-288g",
+        "name": "u1s1 · 不限时包",
+        "cycle": "one-time",
+        "originalPrice": 168,
+        "price": 168,
+        "trafficGb": 288,
+        "resetRule": "一次性不限时（月流量配额 288GB）",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥168.00/一次性 · 288GB"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录不限时包 ¥168.00/288GB", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "weifeng",
+    "slug": "weifeng",
+    "name": "微风",
+    "rank": 13,
+    "isTopSix": false,
+    "established": "未公开披露",
+    "affiliateUrl": "https://edp01.breezenetaff.com/#/?code=BqigAVZu",
+    "couponCode": "",
+    "couponNote": "当前暂无公开优惠码",
+    "entryPrice": 25,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 200,
+    "tagline": "基础套餐「乘风 (Riding)」提供 ¥25.00/月 200GB 大容量配额，单 GB 成本约 ¥0.125。",
+    "highlights": [
+      "乘风套餐 ¥25.00/月含 200GB 流量",
+      "在 ¥25 档位中流量配额较为宽裕",
+      "适合日常高频网页、影音与办公"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "中转加速线路",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际支持为准",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "v2rayN"],
+    "plans": [
+      {
+        "id": "weifeng-riding",
+        "name": "乘风 (Riding)",
+        "cycle": "monthly",
+        "originalPrice": 25,
+        "price": 25,
+        "trafficGb": 200,
+        "resetRule": "按月周期重置",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥25.00/月 · 200GB"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录乘风套餐 ¥25.00/200GB", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "shanyue",
+    "slug": "shanyue",
+    "name": "闪跃",
+    "rank": 14,
+    "isTopSix": false,
+    "established": "未公开披露",
+    "affiliateUrl": "https://jielun0227.flashleapaff.com/#/?code=uyTPETiU",
+    "couponCode": "kuaili",
+    "couponNote": "提供优惠码 kuaili，具体折扣以结算页面为准",
+    "entryPrice": 24,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 150,
+    "tagline": "基础「闪动 (Flicker)」套餐 ¥24.00/月含 150GB 流量，支持专属优惠码 kuaili。",
+    "highlights": [
+      "闪动 (Flicker) ¥24.00/月含 150GB 流量",
+      "提供优惠码 kuaili",
+      "适合日常均衡流量需求"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "中转加速线路",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际支持为准",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "Sing-box"],
+    "plans": [
+      {
+        "id": "shanyue-flicker",
+        "name": "闪动 (Flicker)",
+        "cycle": "monthly",
+        "originalPrice": 24,
+        "price": 24,
+        "trafficGb": 150,
+        "resetRule": "按月周期重置",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥24.00/月 · 150GB"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录闪动套餐 ¥24.00/150GB 与优惠码 kuaili", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "sujie",
+    "slug": "sujie",
+    "name": "速界",
+    "rank": 15,
+    "isTopSix": false,
+    "established": "未公开披露",
+    "affiliateUrl": "https://lqy001.speedworldaff.com/#/?code=ysM6ozIh",
+    "couponCode": "sujie888",
+    "couponNote": "提供优惠码 sujie888，具体适用套餐以结算页面为准",
+    "entryPrice": 25,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 150,
+    "tagline": "提供 ¥25/月 150GB 标准月付档位，支持专属优惠码 sujie888。",
+    "highlights": [
+      "入门月付 ¥25/月含 150GB 流量",
+      "提供优惠码 sujie888",
+      "适合日常办公与流媒体访问"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "中转加速线路",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际支持为准",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "v2rayN"],
+    "plans": [
+      {
+        "id": "sujie-entry",
+        "name": "速界基础月付",
+        "cycle": "monthly",
+        "originalPrice": 25,
+        "price": 25,
+        "trafficGb": 150,
+        "resetRule": "按月周期重置",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥25/月 · 150GB"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录基础月付 ¥25/150GB 与优惠码 sujie888", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "ermaoyun",
+    "slug": "ermaoyun",
+    "name": "二猫云",
+    "rank": 16,
+    "isTopSix": false,
+    "established": "未公开披露",
+    "affiliateUrl": "https://vip.ermaoaff.com/#/?code=O5q9z8Tf",
+    "couponCode": "",
+    "couponNote": "当前暂无公开优惠码",
+    "entryPrice": 20,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 130,
+    "tagline": "入门月付 ¥20/月提供 130GB 流量，性价比处于 ¥20 档位中上游。",
+    "highlights": [
+      "¥20/月含 130GB 流量（每 GB 约 ¥0.15）",
+      "定价简洁透明，无需额外凑单",
+      "兼容主流桌面与移动端代理客户端"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "中转加速线路",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际支持为准",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "v2rayN"],
+    "plans": [
+      {
+        "id": "ermaoyun-entry",
+        "name": "二猫云基础月付",
+        "cycle": "monthly",
+        "originalPrice": 20,
+        "price": 20,
+        "trafficGb": 130,
+        "resetRule": "按月周期重置",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥20/月 · 130GB"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录基础月付 ¥20/130GB", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "kuajie",
+    "slug": "kuajie",
+    "name": "跨界",
+    "rank": 17,
+    "isTopSix": false,
+    "established": "未公开披露",
+    "affiliateUrl": "https://vip02.kuajieaff.com/#/?code=dLp6LdHw",
+    "couponCode": "",
+    "couponNote": "当前暂无公开优惠码",
+    "entryPrice": 23.9,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 160,
+    "tagline": "「轻云 Lite」基础套餐 ¥23.9/月含 160GB 流量，兼顾价格与中等偏上流量配额。",
+    "highlights": [
+      "轻云 Lite ¥23.9/月含 160GB 流量",
+      "每 GB 成本约 ¥0.15",
+      "适合日常学习、办公及视频浏览"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "中转加速线路",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际支持为准",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "Sing-box"],
+    "plans": [
+      {
+        "id": "kuajie-lite",
+        "name": "轻云 Lite",
+        "cycle": "monthly",
+        "originalPrice": 23.9,
+        "price": 23.9,
+        "trafficGb": 160,
+        "resetRule": "按月周期重置",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥23.9/月 · 160GB"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录轻云 Lite ¥23.9/160GB", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "lingmao",
+    "slug": "lingmao",
+    "name": "灵猫",
+    "rank": 18,
+    "isTopSix": false,
+    "established": "未公开披露",
+    "affiliateUrl": "https://kuaili080.civetaff.com/#/?code=uGNaHzV7",
+    "couponCode": "",
+    "couponNote": "当前暂无公开优惠码",
+    "entryPrice": 100,
+    "entryCycle": "one-time",
+    "entryTrafficGb": 100,
+    "tagline": "提供 ¥100.00 一次性不限时 Smail 套餐（100GB），适合轻量长期备用。",
+    "highlights": [
+      "不限时 Smail ¥100.00/一次性含 100GB",
+      "无按月强制续费压力",
+      "适合低频检索或备用网络入口"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "中转加速线路",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际支持为准",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "v2rayN"],
+    "plans": [
+      {
+        "id": "lingmao-smail",
+        "name": "灵猫·基础不限时 Smail",
+        "cycle": "one-time",
+        "originalPrice": 100,
+        "price": 100,
+        "trafficGb": 100,
+        "resetRule": "一次性不限时（100GB）",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥100.00/一次性 · 100GB"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录不限时 Smail ¥100.00/100GB", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "shandianshu",
+    "slug": "shandianshu",
+    "name": "闪电鼠",
+    "rank": 19,
+    "isTopSix": false,
+    "established": "未公开披露",
+    "affiliateUrl": "https://eothvip01.shandianshuaff.com/#/?code=kfF5SFIV",
+    "couponCode": "sd88",
+    "couponNote": "提供专属优惠码 sd88，具体适用范围以结算页面为准",
+    "entryPrice": 19.88,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 100,
+    "tagline": "性价比版月付 ¥19.88/月含 100GB，日均低至 ¥0.66，支持专属优惠码 sd88。",
+    "highlights": [
+      "性价比版 ¥19.88/月含 100GB 流量",
+      "日均成本约 ¥0.66",
+      "提供专属优惠码 sd88"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "中转与专线级优化线路",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际支持为准",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "Sing-box"],
+    "plans": [
+      {
+        "id": "shandianshu-value",
+        "name": "闪电鼠 · 性价版",
+        "cycle": "monthly",
+        "originalPrice": 19.88,
+        "price": 19.88,
+        "trafficGb": 100,
+        "resetRule": "按月周期重置",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥19.88/月 · 100GB，日均约 ¥0.66"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录性价版 ¥19.88/100GB 与优惠码 sd88", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "huanqiuti",
+    "slug": "huanqiuti",
+    "name": "环球梯",
+    "rank": 20,
+    "isTopSix": false,
+    "established": "未公开披露",
+    "affiliateUrl": "https://123pps01.huanqiutiaff.com/#/?code=ah9JbqpX",
+    "couponCode": "hq66",
+    "couponNote": "提供专属优惠码 hq66，适用范围以结算页面为准",
+    "entryPrice": 19,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 120,
+    "tagline": "「环球轻享」基础月付 ¥19/月提供 120GB 流量，并配备优惠码 hq66。",
+    "highlights": [
+      "环球轻享 ¥19/月含 120GB 流量",
+      "每 GB 成本约 ¥0.16",
+      "提供专属优惠码 hq66"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "中转加速线路",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际支持为准",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "v2rayN"],
+    "plans": [
+      {
+        "id": "huanqiuti-lite",
+        "name": "环球轻享",
+        "cycle": "monthly",
+        "originalPrice": 19,
+        "price": 19,
+        "trafficGb": 120,
+        "resetRule": "按月周期重置",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥19/月 · 120GB"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录环球轻享 ¥19/120GB 与优惠码 hq66", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "liulianyun",
+    "slug": "liulianyun",
+    "name": "榴莲云",
+    "rank": 21,
+    "isTopSix": false,
+    "established": "未公开披露",
+    "affiliateUrl": "http://853vip01.liulianyunaff.com/#/?code=3fXIMN8g",
+    "couponCode": "ll88",
+    "couponNote": "提供专属优惠码 ll88；注意该品牌原始入口为 HTTP 协议，请确认浏览器跳转环境",
+    "entryPrice": 24,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 140,
+    "tagline": "基础套餐「小榴莲」¥24/月含 140GB 流量，支持专属优惠码 ll88。",
+    "highlights": [
+      "小榴莲基础套餐 ¥24/月含 140GB 流量",
+      "提供优惠码 ll88",
+      "原始注册入口使用 HTTP 协议，站内完整保留原始地址"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "中转加速线路",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际支持为准",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "v2rayN"],
+    "plans": [
+      {
+        "id": "liulianyun-small",
+        "name": "小榴莲基础套餐",
+        "cycle": "monthly",
+        "originalPrice": 24,
+        "price": 24,
+        "trafficGb": 140,
+        "resetRule": "按月周期重置",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥24/月 · 140GB"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录小榴莲 ¥24/140GB 与优惠码 ll88", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "shenxingjiasu",
+    "slug": "shenxingjiasu",
+    "name": "神行加速",
+    "rank": 22,
+    "isTopSix": false,
+    "established": "未公开披露",
+    "affiliateUrl": "https://fugui0077.shenxingaff.com/#/?code=ah9JbqpX",
+    "couponCode": "sx0077",
+    "couponNote": "提供专属优惠码 sx0077，具体适用范围以结算页面为准",
+    "entryPrice": 19.88,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 100,
+    "tagline": "提供「神行·性价比包」¥19.88/月含 100GB 流量，支持优惠码 sx0077。",
+    "highlights": [
+      "神行·性价比包 ¥19.88/月含 100GB",
+      "提供专属优惠码 sx0077",
+      "入门价格低于 ¥20/月"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "中转加速线路",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际支持为准",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "v2rayN"],
+    "plans": [
+      {
+        "id": "shenxing-value",
+        "name": "神行·性价比包",
+        "cycle": "monthly",
+        "originalPrice": 19.88,
+        "price": 19.88,
+        "trafficGb": 100,
+        "resetRule": "按月周期重置",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥19.88/月 · 100GB"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录神行性价比包 ¥19.88/100GB 与优惠码 sx0077", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "yunjiexian",
+    "slug": "yunjiexian",
+    "name": "云界线",
+    "rank": 23,
+    "isTopSix": false,
+    "established": "未公开披露",
+    "affiliateUrl": "https://youxia01.yunjiexianaff.com/#/?code=EEtGfjWP",
+    "couponCode": "yjx888",
+    "couponNote": "提供专属优惠码 yjx888，适用范围以结算页面为准",
+    "entryPrice": 19.88,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 100,
+    "tagline": "「云界线·性价包」定价 ¥19.88/月 100GB，支持专属优惠码 yjx888。",
+    "highlights": [
+      "云界线·性价包 ¥19.88/月含 100GB",
+      "提供专属优惠码 yjx888",
+      "标准 100GB 入门档位"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "中转加速线路",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际支持为准",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "v2rayN"],
+    "plans": [
+      {
+        "id": "yunjiexian-value",
+        "name": "云界线·性价包",
+        "cycle": "monthly",
+        "originalPrice": 19.88,
+        "price": 19.88,
+        "trafficGb": 100,
+        "resetRule": "按月周期重置",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥19.88/月 · 100GB"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录云界线性价包 ¥19.88/100GB 与优惠码 yjx888", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "quanqiuyun",
+    "slug": "quanqiuyun",
+    "name": "全球云",
+    "rank": 24,
+    "isTopSix": false,
+    "established": "未公开披露",
+    "affiliateUrl": "https://sswdh.gcvipaff.com/#/?code=t8B4DkKZ",
+    "couponCode": "",
+    "couponNote": "当前暂无公开优惠码",
+    "entryPrice": 20,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 120,
+    "tagline": "入门月付 ¥20/月提供 120GB 流量，定价规整，适合常规跨境访问。",
+    "highlights": [
+      "¥20/月含 120GB 流量",
+      "每 GB 成本约 ¥0.17",
+      "支持主流第三方客户端订阅"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "中转加速线路",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际支持为准",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "v2rayN"],
+    "plans": [
+      {
+        "id": "quanqiuyun-entry",
+        "name": "全球云基础月付",
+        "cycle": "monthly",
+        "originalPrice": 20,
+        "price": 20,
+        "trafficGb": 120,
+        "resetRule": "按月周期重置",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥20/月 · 120GB"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录基础月付 ¥20/120GB", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "lingdongyun",
+    "slug": "lingdongyun",
+    "name": "灵动云",
+    "rank": 25,
+    "isTopSix": false,
+    "established": "未公开披露",
+    "affiliateUrl": "https://varnexa.lingdongaff.com/#/?code=PJmSsDfJ",
+    "couponCode": "",
+    "couponNote": "当前暂无公开优惠码",
+    "entryPrice": 20,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 100,
+    "tagline": "主推「灵动 · 拂风」套餐，¥20.00/月含 100GB 流量，结构简洁。",
+    "highlights": [
+      "灵动 · 拂风 ¥20.00/月含 100GB 流量",
+      "标准化月付方案，上手门槛低"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "中转加速线路",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际支持为准",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "Sing-box"],
+    "plans": [
+      {
+        "id": "lingdongyun-fufeng",
+        "name": "灵动 · 拂风",
+        "cycle": "monthly",
+        "originalPrice": 20,
+        "price": 20,
+        "trafficGb": 100,
+        "resetRule": "按月周期重置",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥20.00/月 · 100GB"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录灵动拂风 ¥20.00/100GB", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "yinxingren",
+    "slug": "yinxingren",
+    "name": "隐形人",
+    "rank": 26,
+    "isTopSix": false,
+    "established": "未公开披露",
+    "affiliateUrl": "https://varnexa.invisibleaff.com/#/?code=nLYV0HvD",
+    "couponCode": "",
+    "couponNote": "当前暂无公开优惠码",
+    "entryPrice": 24,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 144,
+    "tagline": "基础套餐「隐形人 白银纪元」¥24/月提供 144GB 流量。",
+    "highlights": [
+      "白银纪元 ¥24/月含 144GB 流量",
+      "每 GB 成本约 ¥0.17"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "中转加速线路",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际支持为准",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "v2rayN"],
+    "plans": [
+      {
+        "id": "yinxingren-silver",
+        "name": "隐形人 白银纪元",
+        "cycle": "monthly",
+        "originalPrice": 24,
+        "price": 24,
+        "trafficGb": 144,
+        "resetRule": "按月周期重置",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥24/月 · 144GB"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录白银纪元 ¥24/144GB", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "feiv",
+    "slug": "feiv",
+    "name": "飞V",
+    "rank": 27,
+    "isTopSix": false,
+    "established": "未公开披露",
+    "affiliateUrl": "https://varnexa.flyvaff.com/#/?code=CRqkWKf1",
+    "couponCode": "",
+    "couponNote": "当前暂无公开优惠码",
+    "entryPrice": 25,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 150,
+    "tagline": "「FlyV 会员 - 入门方案」¥25.00/月含 150GB 流量。",
+    "highlights": [
+      "FlyV 会员入门方案 ¥25.00/月含 150GB",
+      "标准化会员订阅体系"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "中转加速线路",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际支持为准",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "Sing-box"],
+    "plans": [
+      {
+        "id": "feiv-entry",
+        "name": "FlyV 会员 - 入门方案",
+        "cycle": "monthly",
+        "originalPrice": 25,
+        "price": 25,
+        "trafficGb": 150,
+        "resetRule": "按月周期重置",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥25.00/月 · 150GB"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录 FlyV 入门方案 ¥25.00/150GB", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "wuyoulianjie",
+    "slug": "wuyoulianjie",
+    "name": "无忧链接",
+    "rank": 28,
+    "isTopSix": false,
+    "established": "未公开披露",
+    "affiliateUrl": "https://vip02.worryfreeaff.com/#/?code=Ru9k7ocm",
+    "couponCode": "",
+    "couponNote": "当前暂无公开优惠码",
+    "entryPrice": 25,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 100,
+    "tagline": "基础「舒心链接」套餐定价 ¥25.00/月，提供稳定日常网络接入。",
+    "highlights": [
+      "舒心链接基础套餐 ¥25.00/月",
+      "支持主流代理客户端导入"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "中转加速线路",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际支持为准",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "v2rayN"],
+    "plans": [
+      {
+        "id": "wuyou-shuxin",
+        "name": "舒心链接",
+        "cycle": "monthly",
+        "originalPrice": 25,
+        "price": 25,
+        "trafficGb": 100,
+        "resetRule": "按月周期重置（具体流量以官网页面为准）",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥25.00/月"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录舒心链接 ¥25.00/月", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "tiziyun",
+    "slug": "tiziyun",
+    "name": "梯子云 LadderCloud",
+    "rank": 29,
+    "isTopSix": false,
+    "established": "未公开披露",
+    "affiliateUrl": "https://varnexa.ladderaff.com/#/?code=TrwseiPX",
+    "couponCode": "",
+    "couponNote": "当前暂无公开优惠码",
+    "entryPrice": 25,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 125,
+    "tagline": "「初阶网络 · 基础视界」套餐 ¥25.00/月含 125GB 流量。",
+    "highlights": [
+      "初阶网络 · 基础视界 ¥25.00/月含 125GB",
+      "中英文双语品牌标识（LadderCloud）"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "中转加速线路",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际支持为准",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "Sing-box"],
+    "plans": [
+      {
+        "id": "tiziyun-entry",
+        "name": "初阶网络 · 基础视界",
+        "cycle": "monthly",
+        "originalPrice": 25,
+        "price": 25,
+        "trafficGb": 125,
+        "resetRule": "按月周期重置",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥25.00/月 · 125GB"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录基础视界 ¥25.00/125GB", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  },
+  {
+    "id": "langwang",
+    "slug": "langwang",
+    "name": "浪网 WaveNet",
+    "rank": 30,
+    "isTopSix": false,
+    "established": "未公开披露",
+    "affiliateUrl": "https://varnexa.wavenetaff.com/#/?code=EtUa3dVc",
+    "couponCode": "",
+    "couponNote": "当前暂无公开优惠码",
+    "entryPrice": 30,
+    "entryCycle": "monthly",
+    "entryTrafficGb": 150,
+    "tagline": "「浪网 入门」套餐 ¥30.00/月含 150GB 月流量。",
+    "highlights": [
+      "浪网入门 ¥30.00/月含 150GB 月流量",
+      "支持主流桌面与移动端订阅"
+    ],
+    "protocols": ["主流代理协议（以订阅下发为准）"],
+    "lineType": "中转加速线路",
+    "regions": ["香港", "台湾", "日本", "新加坡", "美国"],
+    "nodeCount": "多地区节点",
+    "deviceLimit": "以套餐说明为准",
+    "streamingSupport": "以节点实际支持为准",
+    "aiSupport": "支持常见 AI 工具",
+    "clients": ["Clash Verge Rev", "Shadowrocket", "v2rayN"],
+    "plans": [
+      {
+        "id": "langwang-entry",
+        "name": "浪网 入门",
+        "cycle": "monthly",
+        "originalPrice": 30,
+        "price": 30,
+        "trafficGb": 150,
+        "resetRule": "按月周期重置",
+        "multiplier": "以节点标注为准",
+        "deviceLimit": "以套餐说明为准",
+        "note": "¥30.00/月 · 150GB"
+      }
+    ],
+    "priceHistory": [
+      { "date": "2026-12-09", "event": "收录浪网入门 ¥30.00/150GB", "note": "站长资料归档" }
+    ],
+    "source": "站长实测与品牌原始资料",
+    "verifiedDate": "2026-12-18"
+  }
+]

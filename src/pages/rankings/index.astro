@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { RANKING_CATEGORIES } from '../../data/rankings';
+---
+
+<BaseLayout
+  title="多维机场排行榜（6 大分类排行与评选口径）- 机场网站"
+  description="提供综合推荐榜、性价比月付榜、年付省钱榜、永久不限时榜、专线与解锁榜及新手入门榜共 6 大独立分类榜单。"
+  canonical="/rankings/"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '多维机场排行榜' }]} />
+
+    <header class="page-header">
+      <span class="kicker">RANKINGS HUB · 6 大分类榜单</span>
+      <h1>多维机场排行榜中心</h1>
+      <p class="lead">
+        拒绝单一维度“万能榜”。我们将月付、年付、一次性永久包、专线解锁与新手低门槛分开核算，每个榜单均公开排序口径与更新日期。
+      </p>
+    </header>
+
+    <div class="rankings-grid">
+      {RANKING_CATEGORIES.map((cat) => {
+        const items = cat.getItems();
+        return (
+          <article class="card ranking-card">
+            <div class="ranking-card-head">
+              <span class="badge badge-orange">{items.length} 家上榜</span>
+              <time class="mono">{cat.updatedDate}</time>
+            </div>
+            <h2>
+              <a href={`/rankings/${cat.slug}/`}>{cat.shortTitle}</a>
+            </h2>
+            <p class="ranking-desc">{cat.description}</p>
+            <p class="ranking-criteria">
+              <strong>排序口径：</strong>{cat.criteria}
+            </p>
+            <div class="preview-top3">
+              {items.slice(0, 3).map((item, idx) => (
+                <div class="preview-row">
+                  <span class="mono">0{idx + 1}</span>
+                  <strong>{item.brand.name}</strong>
+                  <span class="mono">{item.metricValue}</span>
+                </div>
+              ))}
+            </div>
+            <a href={`/rankings/${cat.slug}/`} class="btn btn-dark btn-sm">查看完整榜单 →</a>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding: 28px 20px 52px; }
+  .page-header { margin-bottom: 24px; }
+  .page-header h1 { margin: 10px 0 8px; font-size: clamp(24px, 3vw, 34px); }
+  .lead { margin: 0; color: var(--ink-secondary); max-width: 72ch; }
+  .rankings-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 768px) { .rankings-grid { grid-template-columns: repeat(2, 1fr); } }
+  .ranking-card { padding: 22px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .ranking-card-head { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink-muted); }
+  .ranking-card h2 { margin: 0; font-size: 20px; }
+  .ranking-card h2 a:hover { color: var(--accent-orange-hover); text-decoration: underline; }
+  .ranking-desc { margin: 0; font-size: 14px; color: var(--ink-secondary); }
+  .ranking-criteria { margin: 0; font-size: 13px; color: var(--ink-muted); }
+  .preview-top3 { width: 100%; background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .preview-row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .preview-row span:last-child { margin-left: auto; color: var(--ink-secondary); font-size: 12px; }
+</style>

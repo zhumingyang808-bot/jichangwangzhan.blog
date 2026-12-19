@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE_CONFIG } from '../../data/site';
+---
+
+<BaseLayout
+  title="隐私政策 - 机场网站"
+  description="机场网站（jichangwangzhan.blog）隐私保护声明：静态站点运行机制、本地工具计算不上传数据及外部链接说明。"
+  canonical="/privacy/"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '隐私政策' }]} />
+
+    <article class="card doc-card prose">
+      <span class="kicker">PRIVACY POLICY · 隐私政策</span>
+      <h1>隐私政策</h1>
+      <p>
+        机场网站（<code>https://jichangwangzhan.blog/</code>）为纯静态生成的资讯与工具平台，不提供用户注册、登录或在线支付功能，也不会主动收集您的个人身份信息。
+      </p>
+      <h2>一、本地工具与搜索数据处理</h2>
+      <p>
+        本站提供的 4 款流量与套餐成本计算器及 Pagefind 全站检索均在您的浏览器本地执行，您输入的金额、流量数据或搜索词不会上传至本站数据库。
+      </p>
+      <h2>二、外部第三方网站</h2>
+      <p>
+        当您点击站内品牌官网入口前往第三方服务商网站时，该网站的隐私规则由对应服务商自行负责，建议您在注册前阅读其服务条款。如有疑问，请联系 <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>。
+      </p>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding: 28px 20px 52px; }
+  .doc-card { padding: 28px; max-width: 860px; margin: 0 auto; }
+  .doc-card h1 { margin: 10px 0 16px; font-size: clamp(24px, 3vw, 32px); }
+</style>

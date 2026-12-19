@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { getCollection, render } from 'astro:content';
+import { SITE_CONFIG } from '../../data/site';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('knowledge')).filter((e) => e.data.status === 'ready');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entry.data.title,
+  description: entry.data.description,
+  datePublished: entry.data.pubDate,
+  dateModified: entry.data.updatedDate,
+  author: { '@type': 'Organization', name: SITE_CONFIG.name },
+  publisher: { '@type': 'Organization', name: SITE_CONFIG.name },
+  mainEntityOfPage: `${SITE_CONFIG.domain}/knowledge/${entry.id}/`,
+};
+---
+
+<BaseLayout
+  title={`${entry.data.title} - 机场网站`}
+  description={entry.data.description}
+  canonical={`/knowledge/${entry.id}/`}
+  ogType="article"
+  pubDate={entry.data.pubDate}
+  updatedDate={entry.data.updatedDate}
+  jsonLd={jsonLd}
+>
+  <div class="container article-wrap">
+    <Breadcrumb
+      items={[
+        { label: '首页', href: '/' },
+        { label: '知识库', href: '/knowledge/' },
+        { label: entry.data.title },
+      ]}
+    />
+
+    <div class="article-layout">
+      <article class="article-main card">
+        <header class="article-header">
+          <div class="article-meta">
+            <span class="badge badge-dark">{entry.data.category}</span>
+            <span class="mono">更新：{entry.data.updatedDate}</span>
+          </div>
+          <h1>{entry.data.title}</h1>
+          <div class="answer-first">
+            <strong>核心结论（Answer-First）：</strong>{entry.data.summary}
+          </div>
+        </header>
+
+        <div class="prose">
+          <Content />
+        </div>
+      </article>
+
+      <aside class="article-aside">
+        {tocHeadings.length > 0 && (
+          <div class="card aside-box">
+            <h3>文章目录</h3>
+            <ul class="toc-list">
+              {tocHeadings.map((h) => (
+                <li class={`depth-${h.depth}`}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <div class="card aside-box">
+          <h3>延伸阅读与工具</h3>
+          <ul class="toc-list">
+            <li><a href="/airports/">机场品牌大全（30 家）</a></li>
+            <li><a href="/tools/multiplier-calc/">节点倍率扣费计算器</a></li>
+            <li><a href="/tools/traffic-estimator/">月度流量需求估算器</a></li>
+            {entry.data.relatedLinks.map((l) => (
+              <li><a href={l.href}>{l.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .article-wrap { padding: 28px 20px 52px; }
+  .article-layout { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+  @media (min-width: 1024px) { .article-layout { grid-template-columns: 1fr 290px; } }
+  .article-main { padding: 24px; }
+  @media (min-width: 768px) { .article-main { padding: 32px; } }
+  .article-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13px; color: var(--ink-muted); margin-bottom: 10px; }
+  .article-header h1 { margin: 0 0 16px; font-size: clamp(24px, 3vw, 32px); line-height: 1.3; }
+  .answer-first { padding: 14px 16px; background: var(--bg-surface); border-left: 4px solid var(--ink-primary); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 15px; margin-bottom: 24px; }
+  .article-aside { display: flex; flex-direction: column; gap: 16px; }
+  @media (min-width: 1024px) { .article-aside { position: sticky; top: 84px; } }
+  .aside-box { padding: 18px; }
+  .aside-box h3 { margin: 0 0 10px; font-size: 15px; }
+  .toc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+  .toc-list li.depth-3 { padding-left: 12px; }
+  .toc-list a { color: var(--ink-secondary); }
+  .toc-list a:hover { color: var(--accent-orange-hover); text-decoration: underline; }
+</style>

@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到（404）- 机场网站"
+  description="您访问的页面不存在或已归档，请返回首页或通过机场大全、全站搜索查找所需资料。"
+  canonical="/404/"
+  noindex={true}
+  pagefindIgnore={true}
+>
+  <div class="container not-found-wrap">
+    <div class="card not-found-card">
+      <span class="badge badge-orange mono">HTTP 404</span>
+      <h1>未找到对应档案页面</h1>
+      <p>您请求的 URL 不存在或已迁移。您可以前往以下核心入口继续检索：</p>
+      <div class="nf-actions">
+        <a href="/" class="btn btn-primary">返回首页</a>
+        <a href="/airports/" class="btn btn-dark">浏览 30 家机场大全</a>
+        <a href="/search/" class="btn btn-outline">全站搜索</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .not-found-wrap {
+    padding: 56px 20px;
+    display: flex;
+    justify-content: center;
+  }
+  .not-found-card {
+    max-width: 600px;
+    width: 100%;
+    padding: 32px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .not-found-card h1 {
+    margin: 0;
+    font-size: 26px;
+  }
+  .not-found-card p {
+    margin: 0;
+    color: var(--ink-secondary);
+  }
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+</style>

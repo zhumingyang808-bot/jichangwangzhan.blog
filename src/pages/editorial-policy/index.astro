@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="编辑与评测政策 - 机场网站"
+  description="说明机场网站在品牌排序、套餐口径、内容原创性与事实表达方面的编辑规范。"
+  canonical="/editorial-policy/"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '编辑政策' }]} />
+
+    <article class="card doc-card prose">
+      <span class="kicker">EDITORIAL POLICY · 编辑政策</span>
+      <h1>编辑与评测内容规范</h1>
+      <p>
+        机场网站遵循“Answer-First（结论前置）+ 边界透明”的写作原则。每篇专题指南与知识库文章均围绕具体搜索意图与读者真实问题组织，避免空泛套话与重复拼接。
+      </p>
+      <h2>内容编写准则</h2>
+      <ul>
+        <li><strong>事实基于已核验资料</strong>：不虚构测速截图、运营年限、节点数量或用户评价。</li>
+        <li><strong>适用边界说明</strong>：任何线路速度与解锁表现均会受本地运营商、时段与目标服务策略影响，不作脱离环境的绝对化承诺。</li>
+        <li><strong>分类榜单口径透明</strong>：综合推荐榜、性价比月付榜、年付省钱榜、永久不限时榜等分别说明排序依据。</li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding: 28px 20px 52px; }
+  .doc-card { padding: 28px; max-width: 860px; margin: 0 auto; }
+  .doc-card h1 { margin: 10px 0 16px; font-size: clamp(24px, 3vw, 32px); }
+</style>

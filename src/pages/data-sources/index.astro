@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="数据来源说明 - 机场网站"
+  description="公开机场网站（jichangwangzhan.blog）品牌价格、优惠码与客户端技术文档的采集来源与核验方式。"
+  canonical="/data-sources/"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '数据来源' }]} />
+
+    <article class="card doc-card prose">
+      <span class="kicker">DATA SOURCES · 数据来源</span>
+      <h1>品牌与技术数据来源说明</h1>
+      <p>本站数据主要来自以下三类公开且可追溯的渠道：</p>
+      <ol>
+        <li><strong>站长实测与品牌原始归档</strong>：涵盖 30 家机场品牌的官网注册入口、入门套餐价格、流量配额、优惠码与特色专线说明。</li>
+        <li><strong>开源客户端官方发布渠道</strong>：客户端教程中的版本号、平台支持与核心特性以 Clash Verge Rev、Mihomo、Sing-box 等项目官方仓库与文档为准。</li>
+        <li><strong>定期人工复核记录</strong>：针对价格变动与优惠码生效情况，在复核后写入各品牌档案的更新日志。</li>
+      </ol>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding: 28px 20px 52px; }
+  .doc-card { padding: 28px; max-width: 860px; margin: 0 auto; }
+  .doc-card h1 { margin: 10px 0 16px; font-size: clamp(24px, 3vw, 32px); }
+</style>

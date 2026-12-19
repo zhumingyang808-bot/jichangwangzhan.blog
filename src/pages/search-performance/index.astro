@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE_CONFIG } from '../../data/site';
+---
+
+<BaseLayout
+  title="内部搜索表现与站长平台接入准备面板 - 机场网站"
+  description="内部运维看板：Bing Webmaster Tools、Google Search Console、IndexNow、自有访问统计与商业点击追踪接入状态。"
+  canonical="/search-performance/"
+  noindex={true}
+  pagefindIgnore={true}
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '搜索表现接入看板（内部）' }]} />
+
+    <div class="card doc-card">
+      <span class="badge badge-orange">INTERNAL READINESS · NOINDEX</span>
+      <h1>搜索表现监控与站长平台接入面板</h1>
+      <p class="lead">
+        本页面用于跟踪外部搜索引擎与统计系统的真实接入状态。未连接外部账号前不展示任何编造的展示量、点击量或排名数据。
+      </p>
+
+      <h2>一、六阶段转化漏斗定义（严格区分状态）</h2>
+      <div class="funnel-grid">
+        <div class="f-step"><strong>1. 已提交</strong><span>通过 Sitemap 或 IndexNow 推送 URL，不代表已被抓取</span></div>
+        <div class="f-step"><strong>2. 已抓取</strong><span>Bingbot / Googlebot 实际请求并返回 HTTP 200</span></div>
+        <div class="f-step"><strong>3. 已索引</strong><span>站长平台确认页面进入搜索索引库</span></div>
+        <div class="f-step"><strong>4. 有展示</strong><span>真实搜索结果中产生 Impressions</span></div>
+        <div class="f-step"><strong>5. 有点击</strong><span>产生自然搜索 Clicks 进入本站</span></div>
+        <div class="f-step"><strong>6. 有转化</strong><span>点击 <code>data-affiliate-link="true"</code> 入口</span></div>
+      </div>
+
+      <h2>二、外部平台与统计接入清单</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>平台 / 模块</th>
+              <th>本地工程准备状态</th>
+              <th>外部账号授权状态</th>
+              <th>说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bing Webmaster Tools</strong></td>
+              <td><span class="badge badge-ok">就绪</span></td>
+              <td><span class="badge">待站点上线后授权验证</span></td>
+              <td>已备好 <code>sitemap-index.xml</code> 与规范 <code>robots.txt</code></td>
+            </tr>
+            <tr>
+              <td><strong>IndexNow 推送协议</strong></td>
+              <td><span class="badge badge-ok">就绪</span></td>
+              <td><span class="badge">待上线后按变更 URL 提交</span></td>
+              <td>密钥文件 <code>/{SITE_CONFIG.indexNowKey}.txt</code> 已随构建输出</td>
+            </tr>
+            <tr>
+              <td><strong>Google Search Console</strong></td>
+              <td><span class="badge badge-ok">就绪</span></td>
+              <td><span class="badge">待上线后添加资源验证</span></td>
+              <td>已配置全站唯一 Canonical 与 JSON-LD 结构化数据</td>
+            </tr>
+            <tr>
+              <td><strong>自有访问与商业点击统计</strong></td>
+              <td><span class="badge badge-ok">DOM 钩子就绪</span></td>
+              <td><span class="badge">待绑定 Cloudflare Web Analytics / 自定义上报</span></td>
+              <td>全部商业入口均带 <code>data-affiliate-link="true"</code> 标识</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding: 28px 20px 52px; }
+  .doc-card { padding: 28px; }
+  .doc-card h1 { margin: 10px 0 8px; font-size: clamp(24px, 3vw, 32px); }
+  .doc-card h2 { margin: 26px 0 12px; font-size: 18px; }
+  .lead { color: var(--ink-secondary); margin: 0; }
+  .funnel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+  .f-step { padding: 12px; background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+  .f-step span { color: var(--ink-secondary); font-size: 12px; }
+</style>

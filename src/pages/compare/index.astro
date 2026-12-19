@@ -1,0 +1,368 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import {
+  ALL_BRANDS,
+  formatPrice,
+  getAdjustedUnitPricePerGb,
+  getCycleLabel,
+  getEffectiveTrafficGb,
+  getMonthlyEquivalent,
+  getUnitPricePerGb,
+} from '../../data/brands';
+---
+
+<BaseLayout
+  title="机场套餐对比工作台（最多 4 家横向参数与倍率成本比较）- 机场网站"
+  description="最多支持 4 家机场品牌同时横向对比，并排核对套餐价格、月均成本、标称流量、倍率调整后可用流量、实际每 GB 成本、线路、地区、客户端与核验日期。"
+  canonical="/compare/"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '横向对比' }]} />
+
+    <header class="page-header">
+      <span class="kicker">SIDE-BY-SIDE COMPARE · 最多 4 家同屏对比</span>
+      <h1>机场套餐与品牌横向对比工作台</h1>
+      <p class="lead">
+        最多同时勾选 4 家机场品牌，严格区分「标称流量 / 标称每 GB 成本」与「倍率调整后可用流量 / 实际使用成本」，避免把不同倍率混为一谈。
+      </p>
+    </header>
+
+    <div class="selector-panel card">
+      <div class="selector-head">
+        <div>
+          <strong>选择对比品牌：</strong>
+          <span id="compare-count-pill" class="badge badge-orange mono">已选 4 / 4 家</span>
+        </div>
+        <div class="preset-btns">
+          <button type="button" class="btn btn-outline btn-sm" data-preset="kuaili,jilianyun,guangnianti,dalaoyun">
+            前四名对比
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" data-preset="kuaili,guangsuyun,zhuguangyun,huanqiuti">
+            低门槛月付对比
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" data-preset="kuaili,jilianyun,guangsuyun,u1s1">
+            不限时流量包对比
+          </button>
+        </div>
+      </div>
+      <div class="brand-checkboxes" id="compare-selector">
+        {ALL_BRANDS.map((brand, index) => (
+          <label class="brand-chip">
+            <input
+              type="checkbox"
+              value={brand.slug}
+              checked={index < 4}
+              data-compare-toggle
+            />
+            <span>{brand.name}</span>
+          </label>
+        ))}
+      </div>
+    </div>
+
+    <div class="table-scroll">
+      <table class="data-table compare-table" id="compare-matrix">
+        <thead>
+          <tr>
+            <th class="sticky-col">对比维度</th>
+            {ALL_BRANDS.map((brand, idx) => (
+              <th data-brand-col={brand.slug} hidden={idx >= 4}>
+                <a href={`/airports/${brand.slug}/`} class="col-brand-link">{brand.name}</a>
+                <span class="mono col-rank">#{String(brand.rank).padStart(2, '0')} · {brand.dataStatus ?? '已核验'}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th class="sticky-col">入门方案与套餐价格</th>
+            {ALL_BRANDS.map((brand, idx) => {
+              const p = brand.plans[0];
+              return (
+                <td data-brand-col={brand.slug} hidden={idx >= 4}>
+                  <strong class="mono">{formatPrice(brand.entryPrice)}</strong>
+                  <span class="muted-text">{p?.name ?? '入门方案'}</span>
+                </td>
+              );
+            })}
+          </tr>
+          <tr>
+            <th class="sticky-col">计费周期与月均价格</th>
+            {ALL_BRANDS.map((brand, idx) => {
+              const p = brand.plans[0];
+              const mEq = p ? getMonthlyEquivalent(p) : null;
+              return (
+                <td data-brand-col={brand.slug} hidden={idx >= 4} class="mono">
+                  <strong>{getCycleLabel(brand.entryCycle)}</strong>
+                  <span class="muted-text">
+                    {mEq !== null ? `月均 ¥${mEq.toFixed(2)}/月` : '一次性买断按需消耗'}
+                  </span>
+                </td>
+              );
+            })}
+          </tr>
+          <tr>
+            <th class="sticky-col">标称流量额度</th>
+            {ALL_BRANDS.map((brand, idx) => (
+              <td data-brand-col={brand.slug} hidden={idx >= 4} class="mono">
+                {brand.entryTrafficGb > 0 ? `${brand.entryTrafficGb} GB` : '以官网方案为准'}
+              </td>
+            ))}
+          </tr>
+          <tr>
+            <th class="sticky-col">节点倍率与调整后可用流量</th>
+            {ALL_BRANDS.map((brand, idx) => {
+              const p = brand.plans[0];
+              const effGb = p ? getEffectiveTrafficGb(p) : null;
+              return (
+                <td data-brand-col={brand.slug} hidden={idx >= 4}>
+                  <strong class="mono">{p?.multiplier ?? '以节点标注为准'}</strong>
+                  <span class="muted-text">
+                    {effGb !== null ? `实际可用 ${effGb} GB` : '各节点倍率不同，以实际节点为准'}
+                  </span>
+                </td>
+              );
+            })}
+          </tr>
+          <tr>
+            <th class="sticky-col">标称成本 vs 实际使用成本</th>
+            {ALL_BRANDS.map((brand, idx) => {
+              const p = brand.plans[0];
+              const nominal = p ? getUnitPricePerGb(p) : null;
+              const adjusted = p ? getAdjustedUnitPricePerGb(p) : null;
+              return (
+                <td data-brand-col={brand.slug} hidden={idx >= 4} class="mono">
+                  <div>标称：{nominal !== null ? `¥${nominal.toFixed(3)}/GB` : '—'}</div>
+                  <span class="muted-text">
+                    倍率调整：{adjusted !== null ? `¥${adjusted.toFixed(3)}/GB` : '按节点倍率实时折算'}
+                  </span>
+                </td>
+              );
+            })}
+          </tr>
+          <tr>
+            <th class="sticky-col">专属优惠码</th>
+            {ALL_BRANDS.map((brand, idx) => (
+              <td data-brand-col={brand.slug} hidden={idx >= 4}>
+                {brand.couponCode ? (
+                  <code class="coupon-pill mono">{brand.couponCode}</code>
+                ) : (
+                  <span class="muted-text">暂无</span>
+                )}
+              </td>
+            ))}
+          </tr>
+          <tr>
+            <th class="sticky-col">线路信息与协议</th>
+            {ALL_BRANDS.map((brand, idx) => (
+              <td data-brand-col={brand.slug} hidden={idx >= 4}>
+                <div>{brand.lineType}</div>
+                <span class="muted-text">{brand.protocols.join(' / ')}</span>
+              </td>
+            ))}
+          </tr>
+          <tr>
+            <th class="sticky-col">节点地区覆盖</th>
+            {ALL_BRANDS.map((brand, idx) => (
+              <td data-brand-col={brand.slug} hidden={idx >= 4}>
+                {brand.regions.slice(0, 6).join('、')}
+                {brand.regions.length > 6 ? ` 等${brand.regions.length}地` : ''}
+              </td>
+            ))}
+          </tr>
+          <tr>
+            <th class="sticky-col">客户端支持</th>
+            {ALL_BRANDS.map((brand, idx) => (
+              <td data-brand-col={brand.slug} hidden={idx >= 4}>{brand.clients.join('、')}</td>
+            ))}
+          </tr>
+          <tr>
+            <th class="sticky-col">设备限制</th>
+            {ALL_BRANDS.map((brand, idx) => (
+              <td data-brand-col={brand.slug} hidden={idx >= 4}>{brand.deviceLimit}</td>
+            ))}
+          </tr>
+          <tr>
+            <th class="sticky-col">数据核验日期</th>
+            {ALL_BRANDS.map((brand, idx) => (
+              <td data-brand-col={brand.slug} hidden={idx >= 4} class="mono">{brand.verifiedDate}</td>
+            ))}
+          </tr>
+          <tr>
+            <th class="sticky-col">档案与官网入口</th>
+            {ALL_BRANDS.map((brand, idx) => (
+              <td data-brand-col={brand.slug} hidden={idx >= 4}>
+                <div class="col-actions">
+                  <a href={`/airports/${brand.slug}/`} class="btn btn-outline btn-sm">档案</a>
+                  <AffiliateLink href={brand.affiliateUrl} brandName={brand.name} class="btn btn-primary btn-sm">
+                    前往官网
+                  </AffiliateLink>
+                </div>
+              </td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap {
+    padding: 28px 20px 52px;
+  }
+  .page-header {
+    margin-bottom: 22px;
+  }
+  .page-header h1 {
+    margin: 10px 0 8px;
+    font-size: clamp(24px, 3vw, 34px);
+  }
+  .lead {
+    margin: 0;
+    color: var(--ink-secondary);
+  }
+  .selector-panel {
+    padding: 18px;
+    margin-bottom: 22px;
+  }
+  .selector-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .preset-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .brand-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .brand-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background: var(--bg-paper);
+    font-size: 13px;
+    cursor: pointer;
+    min-height: 36px;
+  }
+  .brand-chip:has(input:checked) {
+    border-color: var(--accent-orange);
+    background: var(--accent-orange-soft);
+    font-weight: 700;
+  }
+  .brand-chip:has(input:disabled) {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .sticky-col {
+    position: sticky;
+    left: 0;
+    background: var(--bg-surface);
+    z-index: 2;
+    min-width: 155px;
+    border-right: 1px solid var(--border-strong);
+  }
+  .compare-table th,
+  .compare-table td {
+    min-width: 185px;
+    vertical-align: top;
+  }
+  .col-brand-link {
+    font-size: 15px;
+    color: var(--ink-primary);
+  }
+  .col-brand-link:hover {
+    color: var(--accent-orange-hover);
+    text-decoration: underline;
+  }
+  .col-rank {
+    display: block;
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+  .coupon-pill {
+    padding: 2px 7px;
+    background: var(--accent-orange-soft);
+    color: var(--accent-orange-hover);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+  }
+  .muted-text {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .col-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+</style>
+
+<script>
+  const MAX_COMPARE = 4;
+  const checkboxes = Array.from(document.querySelectorAll<HTMLInputElement>('[data-compare-toggle]'));
+  const colCells = Array.from(document.querySelectorAll<HTMLElement>('[data-brand-col]'));
+  const countPill = document.getElementById('compare-count-pill');
+
+  function syncColumns(selected: Set<string>) {
+    colCells.forEach((cell) => {
+      const slug = cell.dataset.brandCol || '';
+      cell.hidden = !selected.has(slug);
+    });
+    if (countPill) {
+      countPill.textContent = `已选 ${selected.size} / ${MAX_COMPARE} 家`;
+    }
+    const atLimit = selected.size >= MAX_COMPARE;
+    checkboxes.forEach((cb) => {
+      cb.disabled = atLimit && !cb.checked;
+    });
+  }
+
+  function getSelectedSet(): Set<string> {
+    return new Set(checkboxes.filter((c) => c.checked).map((c) => c.value).slice(0, MAX_COMPARE));
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const queryBrands = params.get('brands');
+  if (queryBrands) {
+    const requested = new Set(queryBrands.split(',').map((s) => s.trim()).filter(Boolean).slice(0, MAX_COMPARE));
+    if (requested.size > 0) {
+      checkboxes.forEach((c) => {
+        c.checked = requested.has(c.value);
+      });
+      syncColumns(requested);
+    }
+  } else {
+    syncColumns(getSelectedSet());
+  }
+
+  checkboxes.forEach((cb) => {
+    cb.addEventListener('change', () => {
+      syncColumns(getSelectedSet());
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const set = new Set((btn.dataset.preset || '').split(',').slice(0, MAX_COMPARE));
+      checkboxes.forEach((c) => {
+        c.checked = set.has(c.value);
+      });
+      syncColumns(set);
+    });
+  });
+</script>

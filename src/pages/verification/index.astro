@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { ALL_BRANDS, ALL_PLANS } from '../../data/brands';
+import { SITE_CONFIG } from '../../data/site';
+---
+
+<BaseLayout
+  title="数据核验与更新中心 - 机场网站"
+  description="公开机场网站（jichangwangzhan.blog）的品牌资料六级数据状态、套餐口径、推广链接属性规范及最近一次全站复核日期。"
+  canonical="/verification/"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '数据核验中心' }]} />
+
+    <article class="card doc-card prose">
+      <span class="kicker">VERIFICATION CENTER · 数据核验中心</span>
+      <h1>数据核验标准与六级状态体系</h1>
+      <p>
+        机场网站（jichangwangzhan.blog）以开放数据研究中心为定位。截至 <strong class="mono">{SITE_CONFIG.lastVerifiedDate}</strong>，本站已完成 <strong>{ALL_BRANDS.length} 家</strong>机场品牌档案与 <strong>{ALL_PLANS.length} 档</strong>套餐数据的结构化归档。
+      </p>
+
+      <h2>一、六级数据状态定义</h2>
+      <ul>
+        <li><strong>已核验</strong>：已核对站长实测归档与官网最新公开入口及套餐信息。</li>
+        <li><strong>品牌公开</strong>：直接采自品牌方公开产品介绍，明确标注为品牌方公开口径。</li>
+        <li><strong>第三方资料</strong>：采自外部开源仓库或公开技术文档（主要用于客户端教程）。</li>
+        <li><strong>用户反馈</strong>：由读者通过纠错中心提交、尚未完成二次核对的变更线索。</li>
+        <li><strong>暂未公布 / 待核实</strong>：品牌方未公开披露的字段（如部分品牌的开业年份），绝不凭空补造。</li>
+        <li><strong>已过期</strong>：曾有效但确认已下架或失效的历史套餐或优惠信息，仅保留于历史记录中。</li>
+      </ul>
+
+      <h2>二、四项核心核验口径</h2>
+      <ul>
+        <li><strong>单一数据源原则</strong>：所有首页账本、排行榜、品牌档案、横向对比与套餐库均读取同一份 JSON/TS 数据源，杜绝手工复制导致的金额或流量不一致。</li>
+        <li><strong>计费周期严格隔离</strong>：月付、年付、一次性不限时与定制套餐分栏展示。年付方案同步标注真实年付金额与月均折算；永久不限时包不写成月流量。</li>
+        <li><strong>原始推广链接保护</strong>：站内所有商业注册入口完整保留原始域名、协议、Hash 路由与邀请码大小写，不经过中间短链或跳转页。</li>
+        <li><strong>商业链接属性规范</strong>：所有外部推广与购买链接统一标注 <code>target="_blank"</code> 与 <code>rel="sponsored nofollow noopener noreferrer"</code>，商业推广与编辑评价严格分离。</li>
+      </ul>
+
+      <h2>三、复核周期与纠错通道</h2>
+      <p>
+        当品牌调整套餐定价、更新优惠码或更换官方注册入口时，本站会在核对后同步更新对应品牌档案的 <code>verifiedDate</code>，并在 <a href="/price-history/">价格变化中心</a> 与 <a href="/changelog/">全站更新记录</a> 中留痕。如发现信息偏差，请前往 <a href="/corrections/">用户纠错中心</a> 或发送邮件至 <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>。
+      </p>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding: 28px 20px 52px; }
+  .doc-card { padding: 28px; max-width: 860px; margin: 0 auto; }
+  .doc-card h1 { margin: 10px 0 16px; font-size: clamp(24px, 3vw, 32px); }
+</style>

@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('knowledge'))
+  .filter((k) => k.data.status === 'ready')
+  .sort((a, b) => a.id.localeCompare(b.id));
+---
+
+<BaseLayout
+  title="机场知识库（15 篇客户端、协议与故障排查文章）- 机场网站"
+  description="涵盖 Clash Verge Rev、Mihomo Party、Shadowrocket、Sing-box 客户端配置、VLESS/Trojan 协议、IEPL 专线原理及订阅报错排查的 15 篇技术知识。"
+  canonical="/knowledge/"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '知识库' }]} />
+
+    <header class="page-header">
+      <span class="kicker">KNOWLEDGE BASE · {articles.length} 篇技术知识</span>
+      <h1>机场客户端、协议与排障知识库</h1>
+      <p class="lead">
+        面向实际使用过程中的客户端导入、规则分流、倍率扣费与常见报错，提供结构清晰、可按步骤执行的参考指南。
+      </p>
+    </header>
+
+    <div class="articles-grid">
+      {articles.map((item) => (
+        <article class="card article-card">
+          <div class="card-meta">
+            <span class="badge badge-dark">{item.data.category}</span>
+            <time class="mono">{item.data.updatedDate}</time>
+          </div>
+          <h2>
+            <a href={`/knowledge/${item.id}/`}>{item.data.title}</a>
+          </h2>
+          <p>{item.data.summary}</p>
+          <a href={`/knowledge/${item.id}/`} class="read-more">查看教程 →</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding: 28px 20px 52px; }
+  .page-header { margin-bottom: 24px; }
+  .page-header h1 { margin: 10px 0 8px; font-size: clamp(24px, 3vw, 34px); }
+  .lead { margin: 0; color: var(--ink-secondary); max-width: 72ch; }
+  .articles-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 768px) { .articles-grid { grid-template-columns: repeat(2, 1fr); } }
+  .article-card { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .card-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink-muted); }
+  .article-card h2 { margin: 0; font-size: 18px; line-height: 1.4; }
+  .article-card h2 a:hover { color: var(--accent-orange-hover); text-decoration: underline; }
+  .article-card p { margin: 0; font-size: 14px; color: var(--ink-secondary); }
+  .read-more { margin-top: auto; font-size: 13px; font-weight: 700; color: var(--accent-orange-hover); }
+</style>

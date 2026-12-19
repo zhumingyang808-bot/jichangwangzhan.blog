@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-prod/
+dist-preview/
+.astro/
+*.zip
+.DS_Store

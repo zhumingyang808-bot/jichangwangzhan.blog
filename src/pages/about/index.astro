@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE_CONFIG } from '../../data/site';
+---
+
+<BaseLayout
+  title="关于机场网站（jichangwangzhan.blog）- 平台定位与团队介绍"
+  description="了解机场网站（jichangwangzhan.blog）的产品定位、开放数据研究架构与中文机场选购决策服务。"
+  canonical="/about/"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '关于机场网站' }]} />
+
+    <article class="card doc-card prose">
+      <span class="kicker">ABOUT US · 关于我们</span>
+      <h1>关于机场网站（jichangwangzhan.blog）</h1>
+      <p>
+        <strong>机场网站</strong>（<code>https://jichangwangzhan.blog/</code>）是一个面向中文用户的机场信息检索与套餐选购决策平台。我们不将自己定位为传统流水线博客，而是以“开放数据研究中心 + 现代编辑档案”的方式，系统整理机场品牌参数、计费规则、优惠码与客户端技术知识。
+      </p>
+      <h2>我们解决什么问题</h2>
+      <ul>
+        <li><strong>信息分散与口径混乱</strong>：将月付、年付、永久不限时流量包拆解为可量化的每 GB 单价与重置规则。</li>
+        <li><strong>多品牌对比困难</strong>：提供同屏横向对比与条件筛选器，减少在多个网站之间反复切换核对的时间。</li>
+        <li><strong>客户端配置门槛</strong>：提供覆盖 Clash Verge Rev、Mihomo Party、Shadowrocket、Sing-box 等工具的中文操作指南与故障排查文档。</li>
+      </ul>
+      <h2>联系与纠错</h2>
+      <p>
+        站点编辑与数据核验联系邮箱：<a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>。
+      </p>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding: 28px 20px 52px; }
+  .doc-card { padding: 28px; max-width: 860px; margin: 0 auto; }
+  .doc-card h1 { margin: 10px 0 16px; font-size: clamp(24px, 3vw, 32px); }
+</style>

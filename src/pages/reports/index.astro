@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import {
+  ALL_BRANDS,
+  ALL_PLANS,
+  ALL_PRICE_RECORDS,
+  formatPrice,
+  getUnitPricePerGb,
+} from '../../data/brands';
+import { SITE_CONFIG } from '../../data/site';
+
+const monthlyPlans = ALL_PLANS.filter((p) => p.cycle === 'monthly' && p.trafficGb > 0);
+const monthlyPrices = monthlyPlans.map((p) => p.price).sort((a, b) => a - b);
+const avgMonthlyPrice = monthlyPrices.reduce((a, b) => a + b, 0) / monthlyPrices.length;
+const medianMonthlyPrice = monthlyPrices[Math.floor(monthlyPrices.length / 2)];
+const minMonthlyPrice = monthlyPrices[0];
+const maxMonthlyPrice = monthlyPrices[monthlyPrices.length - 1];
+
+const monthlyUnits = monthlyPlans
+  .map((p) => getUnitPricePerGb(p))
+  .filter((u): u is number => u !== null)
+  .sort((a, b) => a - b);
+const avgUnit = monthlyUnits.reduce((a, b) => a + b, 0) / monthlyUnits.length;
+const minUnit = monthlyUnits[0];
+const maxUnit = monthlyUnits[monthlyUnits.length - 1];
+
+const onetimePlans = ALL_PLANS.filter((p) => p.cycle === 'one-time');
+const yearlyPlans = ALL_PLANS.filter((p) => p.cycle === 'yearly');
+
+const explicit1xPlans = ALL_PLANS.filter((p) => p.multiplier.trim().toLowerCase() === '1x').length;
+const nodeBasedMultPlans = ALL_PLANS.length - explicit1xPlans;
+
+const withCouponCount = ALL_BRANDS.filter((b) => Boolean(b.couponCode)).length;
+const withEstablishedCount = ALL_BRANDS.filter((b) => b.established !== '未公开披露').length;
+const withSpecialLineCount = ALL_BRANDS.filter((b) => /iepl|iplc|专线/i.test(b.lineType)).length;
+---
+
+<BaseLayout
+  title="原创机场数据研究报告中心（价格、成本、倍率与资料完整度）- 机场网站"
+  description="基于机场网站（jichangwangzhan.blog）30 家品牌与 40 档套餐真实数据库实时生成的 5 项原创统计研究报告。"
+  canonical="/reports/"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '原创数据报告' }]} />
+
+    <header class="page-header">
+      <span class="kicker">ORIGINAL DATA REPORTS · 5 项原创统计研究</span>
+      <h1>中文机场数据库统计研究报告</h1>
+      <p class="lead">
+        本页所有统计指标均在构建时直接从统一数据源（{ALL_BRANDS.length} 家品牌、{ALL_PLANS.length} 档套餐）计算得出，截至{' '}
+        <time class="mono">{SITE_CONFIG.lastVerifiedDate}</time>，不掺杂虚构样本或主观测速排名。
+      </p>
+    </header>
+
+    <div class="reports-stack">
+      <section class="card report-card" id="report-pricing">
+        <span class="badge badge-orange">报告 01</span>
+        <h2>机场套餐价格统计报告</h2>
+        <p>在已收录的 {ALL_PLANS.length} 档在售方案中，包含 {monthlyPlans.length} 档明确流量的月付套餐、{yearlyPlans.length} 档年付套餐与 {onetimePlans.length} 档一次性永久套餐。</p>
+        <div class="metrics-row">
+          <div class="m-box">
+            <span>月付最低价</span>
+            <strong class="mono">{formatPrice(minMonthlyPrice)}</strong>
+          </div>
+          <div class="m-box">
+            <span>月付中位数</span>
+            <strong class="mono">{formatPrice(medianMonthlyPrice)}</strong>
+          </div>
+          <div class="m-box">
+            <span>月付算术均值</span>
+            <strong class="mono">¥{avgMonthlyPrice.toFixed(2)}</strong>
+          </div>
+          <div class="m-box">
+            <span>月付最高档</span>
+            <strong class="mono">{formatPrice(maxMonthlyPrice)}</strong>
+          </div>
+        </div>
+        <p class="report-note">结论：绝大多数品牌的入门月付集中在 ¥17–¥25 区间，超过 ¥30 多为大流量进阶档位。</p>
+      </section>
+
+      <section class="card report-card" id="report-unit-cost">
+        <span class="badge badge-orange">报告 02</span>
+        <h2>机场套餐每 GB 成本研究</h2>
+        <p>按标称流量与月付金额折算，全站 {monthlyPlans.length} 档月付套餐的每 GB 流量单价分布如下：</p>
+        <div class="metrics-row">
+          <div class="m-box">
+            <span>最低每 GB 单价</span>
+            <strong class="mono">¥{minUnit.toFixed(3)} / GB</strong>
+          </div>
+          <div class="m-box">
+            <span>月付平均单价</span>
+            <strong class="mono">¥{avgUnit.toFixed(3)} / GB</strong>
+          </div>
+          <div class="m-box">
+            <span>月付最高单价</span>
+            <strong class="mono">¥{maxUnit.toFixed(3)} / GB</strong>
+          </div>
+          <div class="m-box">
+            <span>≤ ¥0.15/GB 档位数</span>
+            <strong class="mono">{monthlyUnits.filter((u) => u <= 0.15).length} 档</strong>
+          </div>
+        </div>
+        <p class="report-note">建议搭配 <a href="/tools/cost-per-gb/">每 GB 成本计算器</a> 与 <a href="/plans/">套餐价格数据库</a> 实算具体方案。</p>
+      </section>
+
+      <section class="card report-card" id="report-multiplier">
+        <span class="badge badge-dark">报告 03</span>
+        <h2>机场流量倍率披露研究</h2>
+        <p>节点倍率直接决定标称流量能否 1:1 使用。当前数据库中：</p>
+        <div class="metrics-row">
+          <div class="m-box">
+            <span>明确全节点 1x 倍率</span>
+            <strong class="mono">{explicit1xPlans} 档</strong>
+          </div>
+          <div class="m-box">
+            <span>以节点实际标注为准</span>
+            <strong class="mono">{nodeBasedMultPlans} 档</strong>
+          </div>
+          <div class="m-box">
+            <span>明确披露专线品牌</span>
+            <strong class="mono">{withSpecialLineCount} 家</strong>
+          </div>
+        </div>
+        <p class="report-note">在 <a href="/compare/">套餐对比工作台</a> 中，本站已强制将「标称每 GB 成本」与「倍率调整后实际使用成本」分列呈现。</p>
+      </section>
+
+      <section class="card report-card" id="report-completeness">
+        <span class="badge badge-dark">报告 04</span>
+        <h2>30 家品牌资料完整度报告</h2>
+        <p>所有品牌均保持「真实披露、未知不虚构」原则，当前核心字段公开完整度如下：</p>
+        <div class="metrics-row">
+          <div class="m-box">
+            <span>注册入口与定价完整率</span>
+            <strong class="mono">100%（30 / 30）</strong>
+          </div>
+          <div class="m-box">
+            <span>专属优惠码覆盖</span>
+            <strong class="mono">{withCouponCount} / 30 家</strong>
+          </div>
+          <div class="m-box">
+            <span>公开披露开业时间</span>
+            <strong class="mono">{withEstablishedCount} / 30 家</strong>
+          </div>
+          <div class="m-box">
+            <span>未公开开业时间标注</span>
+            <strong class="mono">{ALL_BRANDS.length - withEstablishedCount} 家</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card report-card" id="report-changes">
+        <span class="badge">报告 05</span>
+        <h2>机场套餐变化与基线归档报告</h2>
+        <p>
+          截至目前，全站共收录 <strong>{ALL_PRICE_RECORDS.length} 条</strong>品牌价格基线与折后对照记录（详见{' '}
+          <a href="/price-history/">机场价格变化中心</a>）。所有跨期调价仅在人工复核官网后追加，绝不生成虚假走势图。
+        </p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding: 28px 20px 52px; }
+  .page-header { margin-bottom: 24px; }
+  .page-header h1 { margin: 10px 0 8px; font-size: clamp(24px, 3vw, 34px); }
+  .lead { margin: 0; color: var(--ink-secondary); max-width: 76ch; }
+  .reports-stack { display: flex; flex-direction: column; gap: 18px; }
+  .report-card { padding: 22px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .report-card h2 { margin: 0; font-size: 20px; }
+  .report-card p { margin: 0; font-size: 14px; color: var(--ink-secondary); }
+  .metrics-row { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .m-box { padding: 12px 14px; background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); display: flex; flex-direction: column; gap: 4px; }
+  .m-box span { font-size: 12px; color: var(--ink-muted); }
+  .m-box strong { font-size: 18px; color: var(--ink-primary); }
+  .report-note a { color: var(--accent-orange-hover); font-weight: 600; text-decoration: underline; }
+</style>

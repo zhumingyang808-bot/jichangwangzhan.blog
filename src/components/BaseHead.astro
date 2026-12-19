@@ -1,0 +1,86 @@
+---
+import { SITE_CONFIG } from '../data/site';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  pubDate?: string;
+  updatedDate?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonical,
+  noindex = false,
+  ogType = 'website',
+  pubDate,
+  updatedDate,
+  jsonLd,
+} = Astro.props;
+
+const isSiteIndexable = import.meta.env.PUBLIC_INDEXABLE === 'true';
+const shouldNoIndex = !isSiteIndexable || noindex;
+const robotsContent = shouldNoIndex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
+
+const canonicalUrl = canonical
+  ? canonical.startsWith('http')
+    ? canonical
+    : `${SITE_CONFIG.domain}${canonical}`
+  : new URL(Astro.url.pathname, SITE_CONFIG.domain).toString();
+
+const baseSchemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${SITE_CONFIG.domain}/#organization`,
+    name: SITE_CONFIG.name,
+    url: `${SITE_CONFIG.domain}/`,
+    email: SITE_CONFIG.email,
+    description: SITE_CONFIG.description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE_CONFIG.domain}/#website`,
+    name: SITE_CONFIG.name,
+    url: `${SITE_CONFIG.domain}/`,
+    inLanguage: SITE_CONFIG.language,
+    publisher: { '@id': `${SITE_CONFIG.domain}/#organization` },
+  },
+];
+
+const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const allSchemas = [...baseSchemas, ...extraSchemas];
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={robotsContent} />
+<link rel="canonical" href={canonicalUrl} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="alternate" type="application/rss+xml" title={`${SITE_CONFIG.name} RSS`} href="/rss.xml" />
+
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={SITE_CONFIG.name} />
+<meta property="og:locale" content={SITE_CONFIG.locale} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={`${SITE_CONFIG.domain}/og-cover.svg`} />
+{pubDate && <meta property="article:published_time" content={pubDate} />}
+{updatedDate && <meta property="article:modified_time" content={updatedDate} />}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+
+{allSchemas.map((schema) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}

@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { ALL_BRANDS } from '../../data/brands';
+import { SITE_CONFIG } from '../../data/site';
+---
+
+<BaseLayout
+  title="用户纠错与资料更新反馈中心 - 机场网站"
+  description="受理读者对机场网站（jichangwangzhan.blog）品牌价格、流量配额、优惠码失效与注册链接异常的纠错反馈，并公开纠错处理流程。"
+  canonical="/corrections/"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '用户纠错' }]} />
+
+    <div class="card doc-card">
+      <span class="kicker">CORRECTIONS · 用户纠错与核验反馈</span>
+      <h1>机场资料纠错与更新反馈中心</h1>
+      <p class="lead">
+        若您发现任一品牌的套餐价格、流量额度、优惠码适用范围或官网入口出现变更，可通过以下格式整理纠错信息并发送至编辑核验邮箱
+        <a href={`mailto:${SITE_CONFIG.email}`} class="mono">{SITE_CONFIG.email}</a>。
+      </p>
+
+      <section class="corr-grid">
+        <div class="corr-box">
+          <h2>纠错受理范围</h2>
+          <ul>
+            <li><strong>套餐价格或流量变动</strong>：官网已调价、下架旧套餐或新增档位。</li>
+            <li><strong>优惠码状态变更</strong>：优惠码过期、折扣比例调整或仅限指定周期。</li>
+            <li><strong>链接与入口异常</strong>：官网域名迁移、页面打不开或跳转异常。</li>
+            <li><strong>技术与客户端信息纠偏</strong>：协议支持、设备数限制或客户端兼容性变化。</li>
+          </ul>
+        </div>
+
+        <div class="corr-box">
+          <h2>四步复核与处理周期</h2>
+          <ol>
+            <li><strong>受理登记</strong>：记录反馈品牌、字段与提供日期，内部状态标为「用户反馈」。</li>
+            <li><strong>独立复核</strong>：核对品牌官网公开页面与原始档案记录，不直接盲从单方截图。</li>
+            <li><strong>同步更新</strong>：确认变更后更新统一数据源 <code>brands.json</code> 与 <code>verifiedDate</code>。</li>
+            <li><strong>历史留痕</strong>：在 <a href="/price-history/">价格变化中心</a> 与 <a href="/changelog/">全站更新记录</a> 保留原记录，不静默覆盖。</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="corr-helper">
+        <h2>快速生成标准纠错邮件模板</h2>
+        <div class="helper-form">
+          <label>
+            涉及品牌
+            <select id="corr-brand">
+              {ALL_BRANDS.map((b) => (
+                <option value={b.name}>{b.name}（#{String(b.rank).padStart(2, '0')}）</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            问题类型
+            <select id="corr-type">
+              <option value="套餐价格或流量变动">套餐价格或流量变动</option>
+              <option value="优惠码失效或折扣变更">优惠码失效或折扣变更</option>
+              <option value="官网注册入口异常">官网注册入口异常</option>
+              <option value="线路/协议/设备限制纠偏">线路/协议/设备限制纠偏</option>
+            </select>
+          </label>
+          <label>
+            具体说明（官网现价 / 实际现象）
+            <textarea id="corr-detail" rows="3" placeholder="例如：官网小狸月付已调整为..."></textarea>
+          </label>
+          <button type="button" id="corr-copy" class="btn btn-primary btn-sm">复制标准纠错模板</button>
+          <span id="corr-status" class="mono status-msg"></span>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding: 28px 20px 52px; }
+  .doc-card { padding: 28px; max-width: 920px; margin: 0 auto; }
+  .doc-card h1 { margin: 10px 0 10px; font-size: clamp(24px, 3vw, 32px); }
+  .lead { color: var(--ink-secondary); margin: 0 0 24px; }
+  .corr-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 24px; }
+  @media (min-width: 720px) { .corr-grid { grid-template-columns: 1fr 1fr; } }
+  .corr-box { padding: 18px; background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); }
+  .corr-box h2 { margin: 0 0 10px; font-size: 17px; }
+  .corr-box ul, .corr-box ol { margin: 0; padding-left: 18px; font-size: 14px; color: var(--ink-secondary); }
+  .corr-box li { margin-bottom: 6px; }
+  .corr-helper { padding: 18px; background: var(--bg-surface); border-radius: var(--radius-sm); }
+  .corr-helper h2 { margin: 0 0 12px; font-size: 17px; }
+  .helper-form { display: flex; flex-direction: column; gap: 12px; }
+  .helper-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+  .helper-form select, .helper-form textarea { padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-card); font-size: 14px; font-family: inherit; }
+  .status-msg { font-size: 12px; color: var(--status-ok); }
+</style>
+
+<script>
+  const btn = document.getElementById('corr-copy');
+  const statusEl = document.getElementById('corr-status');
+  btn?.addEventListener('click', async () => {
+    const brand = (document.getElementById('corr-brand') as HTMLSelectElement)?.value || '';
+    const type = (document.getElementById('corr-type') as HTMLSelectElement)?.value || '';
+    const detail = (document.getElementById('corr-detail') as HTMLTextAreaElement)?.value || '（请补充具体现象）';
+    const text = `【机场网站纠错反馈】\n品牌：${brand}\n类型：${type}\n详情：${detail}\n提交日期：${new Date().toISOString().slice(0, 10)}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (statusEl) statusEl.textContent = '已复制纠错模板到剪贴板，请发送至 editorial@jichangwangzhan.blog';
+    } catch {
+      if (statusEl) statusEl.textContent = text;
+    }
+  });
+</script>

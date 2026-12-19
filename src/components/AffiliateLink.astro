@@ -1,0 +1,24 @@
+---
+import { AFFILIATE_REL, AFFILIATE_TARGET } from '../data/affiliate';
+
+export interface Props {
+  href: string;
+  class?: string;
+  label?: string;
+  brandName?: string;
+}
+
+const { href, class: className = '', label, brandName } = Astro.props;
+const ariaLabel = label ?? (brandName ? `前往${brandName}官网` : '前往官网');
+---
+
+<a
+  href={href}
+  target={AFFILIATE_TARGET}
+  rel={AFFILIATE_REL}
+  class={className}
+  aria-label={ariaLabel}
+  data-affiliate-link="true"
+>
+  <slot />
+</a>

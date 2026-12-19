@@ -1,0 +1,489 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import { ALL_BRANDS, formatPrice, getCycleLabel } from '../../data/brands';
+import { SITE_CONFIG } from '../../data/site';
+
+const allRegions = Array.from(new Set(ALL_BRANDS.flatMap((b) => b.regions)));
+const allClients = Array.from(new Set(ALL_BRANDS.flatMap((b) => b.clients)));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '机场网站 30 家机场品牌大全与条件检索器',
+  numberOfItems: ALL_BRANDS.length,
+  itemListElement: ALL_BRANDS.map((b, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: b.name,
+    url: `${SITE_CONFIG.domain}/airports/${b.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="机场大全与品牌检索（30 家完整机场档案与多条件筛选）- 机场网站"
+  description="机场大全收录 30 家经过核验的中文机场品牌，支持按月付价格、流量额度、计费周期、倍率、线路、节点地区、客户端与设备限制组合筛选与排序。"
+  canonical="/airports/"
+  jsonLd={jsonLd}
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '机场大全' }]} />
+
+    <header class="page-header">
+      <span class="kicker">AIRPORT DIRECTORY · 30 家品牌多维检索器</span>
+      <h1>机场大全与多条件组合筛选器</h1>
+      <p class="lead">
+        按统一数据模型整理 30 家机场品牌。支持按月付价格、流量额度、计费周期、倍率、线路类型、节点地区、客户端及设备限制透明筛选与排序。
+      </p>
+    </header>
+
+    <section class="filter-panel card" aria-label="机场多条件筛选器">
+      <div class="filter-row-main">
+        <input id="ap-q" type="search" placeholder="关键词：品牌名、优惠码、协议或卖点..." />
+        <select id="ap-sort" aria-label="排序方式">
+          <option value="rank">排序：默认档案序（1–30）</option>
+          <option value="price-asc">排序：入门价格由低到高</option>
+          <option value="traffic-desc">排序：入门流量由高到低</option>
+        </select>
+        <button type="button" id="ap-reset" class="btn btn-outline btn-sm">重置条件</button>
+      </div>
+
+      <div class="filter-grid">
+        <div class="f-item">
+          <label for="ap-price">入门价格</label>
+          <select id="ap-price">
+            <option value="all">不限价格</option>
+            <option value="le18">¥18 及以内</option>
+            <option value="le20">¥20 及以内</option>
+            <option value="20to25">¥20.01 – ¥25</option>
+            <option value="gt25">¥25 以上</option>
+          </select>
+        </div>
+
+        <div class="f-item">
+          <label for="ap-traffic">入门流量额度</label>
+          <select id="ap-traffic">
+            <option value="all">不限流量</option>
+            <option value="ge100">≥ 100 GB</option>
+            <option value="ge150">≥ 150 GB</option>
+            <option value="ge200">≥ 200 GB</option>
+          </select>
+        </div>
+
+        <div class="f-item">
+          <label for="ap-cycle">计费周期</label>
+          <select id="ap-cycle">
+            <option value="all">全部周期</option>
+            <option value="monthly">支持月付</option>
+            <option value="yearly">支持年付</option>
+            <option value="one-time">支持一次性不限时</option>
+          </select>
+        </div>
+
+        <div class="f-item">
+          <label for="ap-mult">倍率口径</label>
+          <select id="ap-mult">
+            <option value="all">全部倍率</option>
+            <option value="1x">明确全节点 1x 倍率</option>
+            <option value="node">以节点标注为准</option>
+          </select>
+        </div>
+
+        <div class="f-item">
+          <label for="ap-line">线路类型</label>
+          <select id="ap-line">
+            <option value="all">全部线路</option>
+            <option value="iepl">IEPL / IPLC / 企业专线</option>
+            <option value="vless">VLESS 协议</option>
+            <option value="transit">三网优化 / 中转</option>
+          </select>
+        </div>
+
+        <div class="f-item">
+          <label for="ap-region">节点地区</label>
+          <select id="ap-region">
+            <option value="all">全部地区</option>
+            {allRegions.map((reg) => (
+              <option value={reg.toLowerCase()}>{reg}</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="f-item">
+          <label for="ap-client">适配客户端</label>
+          <select id="ap-client">
+            <option value="all">全部客户端</option>
+            {allClients.map((cl) => (
+              <option value={cl.toLowerCase()}>{cl}</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="f-item">
+          <label for="ap-device">设备限制</label>
+          <select id="ap-device">
+            <option value="all">不限</option>
+            <option value="unlimited">明确不限设备数量</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-footer">
+        <label class="check-label">
+          <input id="ap-coupon" type="checkbox" />
+          <span>仅看有专属优惠码</span>
+        </label>
+        <span id="ap-count" class="mono count-badge">共 {ALL_BRANDS.length} / {ALL_BRANDS.length} 家</span>
+      </div>
+    </section>
+
+    <div class="brand-grid" id="ap-grid">
+      {ALL_BRANDS.map((brand) => {
+        const cycles = Array.from(new Set(brand.plans.map((p) => p.cycle)));
+        const has1x = brand.plans.some((p) => p.multiplier.trim().toLowerCase() === '1x');
+        const isLineSpecial = /iepl|iplc|专线/i.test(brand.lineType);
+        const isVless = brand.protocols.some((p) => /vless/i.test(p));
+        const isUnlimitedDevice = brand.deviceLimit.includes('不限');
+        const searchBlob = `${brand.name} ${brand.couponCode} ${brand.lineType} ${brand.protocols.join(' ')} ${brand.tagline}`.toLowerCase();
+        return (
+          <article
+            class="brand-card card"
+            data-rank={brand.rank}
+            data-price={brand.entryPrice}
+            data-traffic={brand.entryTrafficGb}
+            data-search={searchBlob}
+            data-cycles={cycles.join(',')}
+            data-mult={has1x ? '1x' : 'node'}
+            data-special={isLineSpecial ? '1' : '0'}
+            data-vless={isVless ? '1' : '0'}
+            data-regions={brand.regions.join(',').toLowerCase()}
+            data-clients={brand.clients.join(',').toLowerCase()}
+            data-device={isUnlimitedDevice ? 'unlimited' : 'standard'}
+            data-coupon={brand.couponCode ? '1' : '0'}
+          >
+            <div class="brand-card-top">
+              <span class="mono rank-tag">#{String(brand.rank).padStart(2, '0')}</span>
+              {brand.isTopSix && <span class="badge badge-orange">编辑前六</span>}
+              <span class="badge badge-ok">{brand.dataStatus ?? '已核验'}</span>
+              {brand.couponCode && <code class="coupon-tag mono">码: {brand.couponCode}</code>}
+            </div>
+            <h2>
+              <a href={`/airports/${brand.slug}/`}>{brand.name}</a>
+            </h2>
+            <p class="brand-tagline">{brand.tagline}</p>
+
+            <dl class="brand-specs">
+              <div>
+                <dt>入门方案</dt>
+                <dd class="mono">
+                  {formatPrice(brand.entryPrice)} / {getCycleLabel(brand.entryCycle)} ·{' '}
+                  {brand.entryTrafficGb > 0 ? `${brand.entryTrafficGb}GB` : '专线定制'}
+                </dd>
+              </div>
+              <div>
+                <dt>倍率 / 设备</dt>
+                <dd>{brand.plans[0]?.multiplier ?? '以节点标注为准'} · {brand.deviceLimit}</dd>
+              </div>
+              <div>
+                <dt>线路架构</dt>
+                <dd>{brand.lineType}</dd>
+              </div>
+              <div>
+                <dt>来源与核验</dt>
+                <dd class="mono">{brand.verifiedDate}</dd>
+              </div>
+            </dl>
+
+            <div class="brand-card-actions">
+              <a href={`/airports/${brand.slug}/`} class="btn btn-outline btn-sm">查看档案</a>
+              <AffiliateLink href={brand.affiliateUrl} brandName={brand.name} class="btn btn-primary btn-sm">
+                前往官网
+              </AffiliateLink>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap {
+    padding: 28px 20px 48px;
+  }
+  .page-header {
+    margin-bottom: 24px;
+  }
+  .page-header h1 {
+    margin: 10px 0 10px;
+    font-size: clamp(24px, 3vw, 34px);
+    overflow-wrap: anywhere;
+  }
+  .lead {
+    margin: 0;
+    color: var(--ink-secondary);
+    max-width: 72ch;
+  }
+  .filter-panel {
+    padding: 18px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .filter-row-main {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .filter-row-main input[type='search'] {
+    flex: 1 1 240px;
+    min-height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-paper);
+    font-size: 14px;
+  }
+  .filter-row-main select {
+    min-height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-paper);
+    font-size: 14px;
+  }
+  .filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .f-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+  .f-item select {
+    min-height: 38px;
+    padding: 0 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-paper);
+    color: var(--ink-primary);
+    font-size: 13px;
+  }
+  .filter-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .count-badge {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-secondary);
+  }
+  .brand-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 700px) {
+    .brand-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1080px) {
+    .brand-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .brand-card {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .brand-card-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .rank-tag {
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .coupon-tag {
+    margin-left: auto;
+    font-size: 12px;
+    padding: 2px 7px;
+    background: var(--accent-orange-soft);
+    color: var(--accent-orange-hover);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+  }
+  .brand-card h2 {
+    margin: 0;
+    font-size: 20px;
+  }
+  .brand-card h2 a:hover {
+    color: var(--accent-orange-hover);
+    text-decoration: underline;
+  }
+  .brand-tagline {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-secondary);
+    line-height: 1.55;
+  }
+  .brand-specs {
+    margin: 4px 0 0;
+    padding: 10px 12px;
+    background: var(--bg-paper);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .brand-specs div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand-specs dt {
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+  .brand-specs dd {
+    margin: 0;
+    text-align: right;
+    font-weight: 600;
+  }
+  .brand-card-actions {
+    margin-top: auto;
+    padding-top: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+</style>
+
+<script>
+  const grid = document.getElementById('ap-grid');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#ap-grid .brand-card'));
+  const qEl = document.getElementById('ap-q') as HTMLInputElement | null;
+  const sortEl = document.getElementById('ap-sort') as HTMLSelectElement | null;
+  const priceEl = document.getElementById('ap-price') as HTMLSelectElement | null;
+  const trafficEl = document.getElementById('ap-traffic') as HTMLSelectElement | null;
+  const cycleEl = document.getElementById('ap-cycle') as HTMLSelectElement | null;
+  const multEl = document.getElementById('ap-mult') as HTMLSelectElement | null;
+  const lineEl = document.getElementById('ap-line') as HTMLSelectElement | null;
+  const regionEl = document.getElementById('ap-region') as HTMLSelectElement | null;
+  const clientEl = document.getElementById('ap-client') as HTMLSelectElement | null;
+  const deviceEl = document.getElementById('ap-device') as HTMLSelectElement | null;
+  const couponEl = document.getElementById('ap-coupon') as HTMLInputElement | null;
+  const resetBtn = document.getElementById('ap-reset');
+  const countEl = document.getElementById('ap-count');
+
+  function applyFilters() {
+    const q = (qEl?.value || '').trim().toLowerCase();
+    const sortBy = sortEl?.value || 'rank';
+    const priceTier = priceEl?.value || 'all';
+    const trafficTier = trafficEl?.value || 'all';
+    const cyc = cycleEl?.value || 'all';
+    const mult = multEl?.value || 'all';
+    const line = lineEl?.value || 'all';
+    const region = regionEl?.value || 'all';
+    const client = clientEl?.value || 'all';
+    const device = deviceEl?.value || 'all';
+    const onlyCoupon = Boolean(couponEl?.checked);
+
+    const sorted = [...cards].sort((a, b) => {
+      if (sortBy === 'price-asc') {
+        return parseFloat(a.dataset.price || '999') - parseFloat(b.dataset.price || '999');
+      }
+      if (sortBy === 'traffic-desc') {
+        return parseFloat(b.dataset.traffic || '0') - parseFloat(a.dataset.traffic || '0');
+      }
+      return parseInt(a.dataset.rank || '99', 10) - parseInt(b.dataset.rank || '99', 10);
+    });
+
+    let visible = 0;
+    sorted.forEach((card) => {
+      const price = parseFloat(card.dataset.price || '0');
+      const traffic = parseFloat(card.dataset.traffic || '0');
+      const cycles = (card.dataset.cycles || '').split(',');
+      const regions = (card.dataset.regions || '').split(',');
+      const clients = (card.dataset.clients || '').split(',');
+
+      let show = true;
+      if (q && !(card.dataset.search || '').includes(q)) show = false;
+      if (priceTier === 'le18' && price > 18) show = false;
+      if (priceTier === 'le20' && price > 20) show = false;
+      if (priceTier === '20to25' && (price <= 20 || price > 25)) show = false;
+      if (priceTier === 'gt25' && price <= 25) show = false;
+
+      if (trafficTier === 'ge100' && traffic < 100) show = false;
+      if (trafficTier === 'ge150' && traffic < 150) show = false;
+      if (trafficTier === 'ge200' && traffic < 200) show = false;
+
+      if (cyc !== 'all' && !cycles.includes(cyc)) show = false;
+      if (mult !== 'all' && card.dataset.mult !== mult) show = false;
+      if (line === 'iepl' && card.dataset.special !== '1') show = false;
+      if (line === 'vless' && card.dataset.vless !== '1') show = false;
+      if (line === 'transit' && card.dataset.special === '1') show = false;
+      if (region !== 'all' && !regions.includes(region)) show = false;
+      if (client !== 'all' && !clients.includes(client)) show = false;
+      if (device !== 'all' && card.dataset.device !== device) show = false;
+      if (onlyCoupon && card.dataset.coupon !== '1') show = false;
+
+      card.hidden = !show;
+      if (show) visible += 1;
+      grid?.appendChild(card);
+    });
+
+    if (countEl) {
+      countEl.textContent = `共 ${visible} / ${cards.length} 家`;
+    }
+  }
+
+  [qEl, sortEl, priceEl, trafficEl, cycleEl, multEl, lineEl, regionEl, clientEl, deviceEl, couponEl].forEach((el) => {
+    el?.addEventListener('input', applyFilters);
+    el?.addEventListener('change', applyFilters);
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    if (qEl) qEl.value = '';
+    if (sortEl) sortEl.value = 'rank';
+    if (priceEl) priceEl.value = 'all';
+    if (trafficEl) trafficEl.value = 'all';
+    if (cycleEl) cycleEl.value = 'all';
+    if (multEl) multEl.value = 'all';
+    if (lineEl) lineEl.value = 'all';
+    if (regionEl) regionEl.value = 'all';
+    if (clientEl) clientEl.value = 'all';
+    if (deviceEl) deviceEl.value = 'all';
+    if (couponEl) couponEl.checked = false;
+    applyFilters();
+  });
+</script>

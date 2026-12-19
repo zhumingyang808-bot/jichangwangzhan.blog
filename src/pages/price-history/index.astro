@@ -1,0 +1,228 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import {
+  ALL_BRANDS,
+  ALL_PRICE_RECORDS,
+  formatPrice,
+  getCycleLabel,
+} from '../../data/brands';
+
+const discountDiffCount = ALL_PRICE_RECORDS.filter((r) => r.oldPrice !== null).length;
+const dates = Array.from(new Set(ALL_PRICE_RECORDS.map((r) => r.effectiveDate)));
+---
+
+<BaseLayout
+  title="机场价格变化中心与历史档案 - 机场网站"
+  description="记录 30 家中文机场品牌的真实套餐价格基线、折扣对照、有效日期与资料来源，支持按品牌、时间、周期与价格变化筛选。"
+  canonical="/price-history/"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '机场价格历史' }]} />
+
+    <header class="page-header">
+      <span class="kicker">PRICE CHANGE CENTER · 价格变化与基线档案</span>
+      <h1>机场价格变化中心</h1>
+      <p class="lead">
+        严格区分「真实基线归档」与「调价变动记录」，没有真实多期历史调价时不生成虚假走势图。所有记录均标明有效时间、发现时间、数据来源与核验状态。
+      </p>
+    </header>
+
+    <section class="summary-strip">
+      <div class="card stat-box">
+        <span class="stat-label">已归档品牌基线</span>
+        <strong class="mono">{ALL_PRICE_RECORDS.length} 条</strong>
+      </div>
+      <div class="card stat-box">
+        <span class="stat-label">含原价/折后对照记录</span>
+        <strong class="mono">{discountDiffCount} 条</strong>
+      </div>
+      <div class="card stat-box">
+        <span class="stat-label">覆盖计费周期</span>
+        <strong class="mono">月付 / 一次性</strong>
+      </div>
+      <div class="card stat-box">
+        <span class="stat-label">核验来源口径</span>
+        <strong>站长实测与品牌原始资料</strong>
+      </div>
+    </section>
+
+    <section class="filter-bar card" aria-label="价格历史筛选">
+      <select id="ph-brand" aria-label="按品牌筛选">
+        <option value="all">全部品牌（30 家）</option>
+        {ALL_BRANDS.map((b) => (
+          <option value={b.slug}>{b.name}</option>
+        ))}
+      </select>
+      <select id="ph-date" aria-label="按时间筛选">
+        <option value="all">全部记录日期</option>
+        {dates.map((d) => (
+          <option value={d}>{d}</option>
+        ))}
+      </select>
+      <select id="ph-change" aria-label="按价格变化筛选">
+        <option value="all">全部记录类型</option>
+        <option value="discount">有原价与折后对照</option>
+        <option value="baseline">首期基线归档</option>
+      </select>
+      <select id="ph-cycle" aria-label="按套餐周期筛选">
+        <option value="all">全部周期</option>
+        <option value="monthly">月付</option>
+        <option value="one-time">一次性不限时</option>
+      </select>
+      <button type="button" id="ph-reset" class="btn btn-outline btn-sm">重置</button>
+      <span id="ph-count" class="mono count-text">显示 {ALL_PRICE_RECORDS.length} 条</span>
+    </section>
+
+    <div class="table-scroll">
+      <table class="data-table" id="ph-table">
+        <thead>
+          <tr>
+            <th>品牌</th>
+            <th>代表套餐 / 周期</th>
+            <th>原价 → 现参考价</th>
+            <th>流量配额</th>
+            <th>生效 / 发现时间</th>
+            <th>数据来源与状态</th>
+            <th>记录摘要</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ALL_PRICE_RECORDS.map((rec) => {
+            const hasDiff = rec.oldPrice !== null && rec.oldPrice !== rec.newPrice;
+            return (
+              <tr
+                data-brand={rec.brandSlug}
+                data-date={rec.effectiveDate}
+                data-change={hasDiff ? 'discount' : 'baseline'}
+                data-cycle={rec.cycle}
+              >
+                <td>
+                  <a href={`/airports/${rec.brandSlug}/`} class="brand-link">
+                    <strong>{rec.brandName}</strong>
+                  </a>
+                </td>
+                <td>
+                  <strong>{rec.planName}</strong>
+                  <span class="sub-note">{getCycleLabel(rec.cycle)}</span>
+                </td>
+                <td class="mono">
+                  {hasDiff ? (
+                    <>
+                      <span class="old-price">{formatPrice(rec.oldPrice!)}</span> →{' '}
+                      <strong class="new-price">{formatPrice(rec.newPrice)}</strong>
+                    </>
+                  ) : (
+                    <strong>{formatPrice(rec.newPrice)}（基线）</strong>
+                  )}
+                </td>
+                <td class="mono">{rec.newTrafficGb > 0 ? `${rec.newTrafficGb} GB` : '以官网为准'}</td>
+                <td class="mono">
+                  <div>生效：{rec.effectiveDate}</div>
+                  <span class="sub-note">核验：{rec.discoveredDate}</span>
+                </td>
+                <td>
+                  <span class="badge badge-ok">{rec.verificationStatus}</span>
+                  <span class="sub-note">{rec.source}</span>
+                </td>
+                <td class="summary-cell">{rec.eventSummary}</td>
+                <td>
+                  <div class="row-actions">
+                    <a href={`/airports/${rec.brandSlug}/`} class="btn btn-outline btn-sm">档案</a>
+                    <AffiliateLink
+                      href={ALL_BRANDS.find((b) => b.slug === rec.brandSlug)!.affiliateUrl}
+                      brandName={rec.brandName}
+                      class="btn btn-primary btn-sm"
+                    >
+                      核对现价
+                    </AffiliateLink>
+                  </div>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding: 28px 20px 52px; }
+  .page-header { margin-bottom: 20px; }
+  .page-header h1 { margin: 10px 0 8px; font-size: clamp(24px, 3vw, 34px); }
+  .lead { margin: 0; color: var(--ink-secondary); max-width: 76ch; }
+  .summary-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .stat-box { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+  .stat-label { font-size: 12px; color: var(--ink-muted); }
+  .stat-box strong { font-size: 18px; }
+  .filter-bar {
+    padding: 16px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .filter-bar select {
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-paper);
+    font-size: 13px;
+  }
+  .count-text { margin-left: auto; font-size: 13px; font-weight: 700; }
+  .brand-link:hover { color: var(--accent-orange-hover); text-decoration: underline; }
+  .sub-note { display: block; font-size: 12px; color: var(--ink-muted); }
+  .old-price { text-decoration: line-through; color: var(--ink-muted); }
+  .new-price { color: var(--accent-orange-hover); }
+  .summary-cell { max-width: 280px; font-size: 13px; color: var(--ink-secondary); }
+  .row-actions { display: flex; gap: 6px; }
+</style>
+
+<script>
+  const bEl = document.getElementById('ph-brand') as HTMLSelectElement | null;
+  const dEl = document.getElementById('ph-date') as HTMLSelectElement | null;
+  const chEl = document.getElementById('ph-change') as HTMLSelectElement | null;
+  const cyEl = document.getElementById('ph-cycle') as HTMLSelectElement | null;
+  const resetBtn = document.getElementById('ph-reset');
+  const countEl = document.getElementById('ph-count');
+  const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#ph-table tbody tr'));
+
+  function filterHistory() {
+    const b = bEl?.value || 'all';
+    const d = dEl?.value || 'all';
+    const ch = chEl?.value || 'all';
+    const cy = cyEl?.value || 'all';
+    let n = 0;
+
+    rows.forEach((row) => {
+      let show = true;
+      if (b !== 'all' && row.dataset.brand !== b) show = false;
+      if (d !== 'all' && row.dataset.date !== d) show = false;
+      if (ch !== 'all' && row.dataset.change !== ch) show = false;
+      if (cy !== 'all' && row.dataset.cycle !== cy) show = false;
+      row.hidden = !show;
+      if (show) n += 1;
+    });
+
+    if (countEl) countEl.textContent = `显示 ${n} 条`;
+  }
+
+  [bEl, dEl, chEl, cyEl].forEach((el) => el?.addEventListener('change', filterHistory));
+  resetBtn?.addEventListener('click', () => {
+    if (bEl) bEl.value = 'all';
+    if (dEl) dEl.value = 'all';
+    if (chEl) chEl.value = 'all';
+    if (cyEl) cyEl.value = 'all';
+    filterHistory();
+  });
+</script>

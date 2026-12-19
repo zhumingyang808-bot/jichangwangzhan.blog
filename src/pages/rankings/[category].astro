@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import { RANKING_CATEGORIES, type RankingCategory } from '../../data/rankings';
+import { SITE_CONFIG } from '../../data/site';
+
+export function getStaticPaths() {
+  return RANKING_CATEGORIES.map((category) => ({
+    params: { category: category.slug },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: RankingCategory;
+}
+
+const { category } = Astro.props;
+const items = category.getItems();
+
+const itemListJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: category.title,
+  description: category.description,
+  numberOfItems: items.length,
+  itemListElement: items.map((item, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: item.brand.name,
+    url: `${SITE_CONFIG.domain}/airports/${item.brand.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title={`${category.title} - 机场网站`}
+  description={category.description}
+  canonical={`/rankings/${category.slug}/`}
+  jsonLd={itemListJsonLd}
+>
+  <div class="container page-wrap">
+    <Breadcrumb
+      items={[
+        { label: '首页', href: '/' },
+        { label: '多维机场排行榜', href: '/rankings/' },
+        { label: category.shortTitle },
+      ]}
+    />
+
+    <header class="page-header">
+      <div class="header-meta">
+        <span class="kicker">RANKING ARCHIVE · 分类榜单</span>
+        <span class="badge">更新日期：<time class="mono">{category.updatedDate}</time></span>
+      </div>
+      <h1>{category.title}</h1>
+      <p class="lead">{category.description}</p>
+      <div class="methodology-box card">
+        <p><strong>统计口径：</strong>{category.criteria}</p>
+        <p><strong>计算方法：</strong>{category.methodology}</p>
+      </div>
+    </header>
+
+    <nav class="sibling-tabs" aria-label="切换其他分类榜单">
+      {RANKING_CATEGORIES.map((c) => (
+        <a
+          href={`/rankings/${c.slug}/`}
+          class={`tab-pill ${c.slug === category.slug ? 'is-active' : ''}`}
+        >
+          {c.shortTitle}
+        </a>
+      ))}
+    </nav>
+
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>排名</th>
+            <th>机场品牌</th>
+            <th>核心指标</th>
+            <th>优惠码</th>
+            <th>入选依据与特点</th>
+            <th>档案 / 官网</th>
+          </tr>
+        </thead>
+        <tbody>
+          {items.map((item, idx) => (
+            <tr>
+              <td class="mono rank-num">#{String(idx + 1).padStart(2, '0')}</td>
+              <td>
+                <a href={`/airports/${item.brand.slug}/`} class="brand-link">
+                  <strong>{item.brand.name}</strong>
+                </a>
+                {item.brand.isTopSix && <span class="badge badge-orange" style="margin-left:6px;">前六</span>}
+              </td>
+              <td class="mono"><strong>{item.metricValue}</strong></td>
+              <td>
+                {item.brand.couponCode ? (
+                  <code class="coupon-pill mono">{item.brand.couponCode}</code>
+                ) : (
+                  <span class="muted">暂无</span>
+                )}
+              </td>
+              <td class="reason-cell">{item.reason}</td>
+              <td>
+                <div class="row-actions">
+                  <a href={`/airports/${item.brand.slug}/`} class="btn btn-outline btn-sm">档案</a>
+                  <AffiliateLink href={item.brand.affiliateUrl} brandName={item.brand.name} class="btn btn-primary btn-sm">
+                    官网
+                  </AffiliateLink>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding: 28px 20px 52px; }
+  .page-header { margin-bottom: 20px; }
+  .header-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .page-header h1 { margin: 10px 0 8px; font-size: clamp(24px, 3vw, 32px); }
+  .lead { margin: 0 0 14px; color: var(--ink-secondary); }
+  .methodology-box { padding: 14px 16px; font-size: 13px; color: var(--ink-secondary); display: flex; flex-direction: column; gap: 4px; }
+  .methodology-box p { margin: 0; }
+  .sibling-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .tab-pill { padding: 8px 14px; font-size: 13px; font-weight: 600; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-card); }
+  .tab-pill.is-active { background: var(--ink-primary); color: var(--ink-inverse); border-color: var(--ink-primary); }
+  .rank-num { font-weight: 800; color: var(--accent-orange-hover); }
+  .brand-link:hover { color: var(--accent-orange-hover); text-decoration: underline; }
+  .coupon-pill { padding: 2px 6px; background: var(--accent-orange-soft); color: var(--accent-orange-hover); border-radius: var(--radius-sm); font-weight: 700; }
+  .muted { font-size: 12px; color: var(--ink-muted); }
+  .reason-cell { max-width: 340px; font-size: 13px; color: var(--ink-secondary); }
+  .row-actions { display: flex; gap: 6px; }
+</style>

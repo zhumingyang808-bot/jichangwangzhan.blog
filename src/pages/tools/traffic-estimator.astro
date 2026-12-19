@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="个人月度代理流量需求估算器 - 机场网站"
+  description="根据每日 1080P/4K 视频时长、AI 工具使用、网页检索与云同步需求，估算每月所需机场流量配额。"
+  canonical="/tools/traffic-estimator/"
+>
+  <div class="container page-wrap">
+    <Breadcrumb
+      items={[
+        { label: '首页', href: '/' },
+        { label: '实用工具', href: '/tools/' },
+        { label: '月度流量需求估算器' },
+      ]}
+    />
+
+    <header class="page-header">
+      <span class="kicker">TOOL 03 · 流量估算</span>
+      <h1>个人月度代理流量需求估算器</h1>
+      <p class="lead">按真实上网习惯估算月流量，避免盲目购买 1TB 大包造成浪费。</p>
+    </header>
+
+    <div class="tool-layout">
+      <div class="card tool-panel">
+        <div class="form-group">
+          <label for="te-video-hd">每日 1080P 视频时长（小时，约 1.5GB/h）</label>
+          <input id="te-video-hd" type="number" min="0" step="0.5" value="1" />
+        </div>
+        <div class="form-group">
+          <label for="te-video-4k">每日 4K 视频时长（小时，约 6GB/h）</label>
+          <input id="te-video-4k" type="number" min="0" step="0.5" value="0" />
+        </div>
+        <div class="form-group">
+          <label for="te-web">每日网页检索 / AI 对话 / 社交时长（小时，约 0.15GB/h）</label>
+          <input id="te-web" type="number" min="0" step="0.5" value="3" />
+        </div>
+        <div class="form-group">
+          <label for="te-dl">每月大文件下载或系统更新（GB）</label>
+          <input id="te-dl" type="number" min="0" step="1" value="10" />
+        </div>
+      </div>
+
+      <div class="card result-panel">
+        <h2>月度流量建议</h2>
+        <div class="result-grid">
+          <div class="res-box">
+            <span>预估月总流量</span>
+            <strong id="te-total" class="mono">68.5 GB / 月</strong>
+          </div>
+          <div class="res-box">
+            <span>建议预留安全余量（×1.25）</span>
+            <strong id="te-safe" class="mono">85.6 GB / 月</strong>
+          </div>
+        </div>
+        <p id="te-tier" class="advice-box">
+          建议选择 100GB–150GB 入门月付套餐（如快狸小狸 150GB、极连云 100GB、光年梯 110GB），既够用又无冗余支出。
+        </p>
+        <div class="tool-next-links">
+          <a href="/plans/" class="btn btn-primary btn-sm">去套餐库筛选对应流量</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding: 28px 20px 52px; }
+  .page-header { margin-bottom: 24px; }
+  .page-header h1 { margin: 10px 0 8px; font-size: clamp(24px, 3vw, 32px); }
+  .lead { margin: 0; color: var(--ink-secondary); }
+  .tool-layout { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  @media (min-width: 820px) { .tool-layout { grid-template-columns: 1fr 1.2fr; } }
+  .tool-panel, .result-panel { padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+  .form-group input { min-height: 42px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-size: 15px; }
+  .result-panel h2 { margin: 0; font-size: 18px; }
+  .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .res-box { padding: 14px; background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); display: flex; flex-direction: column; gap: 4px; }
+  .res-box span { font-size: 12px; color: var(--ink-muted); }
+  .res-box strong { font-size: 18px; color: var(--accent-orange-hover); }
+  .advice-box { margin: 0; padding: 12px 14px; background: var(--accent-orange-soft); border-radius: var(--radius-sm); font-size: 14px; }
+</style>
+
+<script>
+  const ids = ['te-video-hd', 'te-video-4k', 'te-web', 'te-dl'];
+  function estimate() {
+    const hd = parseFloat((document.getElementById('te-video-hd') as HTMLInputElement).value || '0');
+    const k4 = parseFloat((document.getElementById('te-video-4k') as HTMLInputElement).value || '0');
+    const web = parseFloat((document.getElementById('te-web') as HTMLInputElement).value || '0');
+    const dl = parseFloat((document.getElementById('te-dl') as HTMLInputElement).value || '0');
+
+    const total = (hd * 1.5 + k4 * 6 + web * 0.15) * 30 + dl;
+    const safe = total * 1.25;
+
+    document.getElementById('te-total')!.textContent = `${total.toFixed(1)} GB / 月`;
+    document.getElementById('te-safe')!.textContent = `${safe.toFixed(1)} GB / 月`;
+
+    let tier = '';
+    if (safe <= 60) {
+      tier = '属于轻量使用场景，50GB–66GB 年付包（如光年梯年付、快狸森狸年付）或 100GB 永久包非常合适。';
+    } else if (safe <= 150) {
+      tier = '属于主流日常使用，建议选择 100GB–150GB 入门月付套餐（如快狸小狸、极连云、光年梯、光速云）。';
+    } else if (safe <= 350) {
+      tier = '属于高频办公/影音用户，建议 200GB–300GB 中高配月付（如快狸灵狸 300GB、微风乘风 200GB）。';
+    } else {
+      tier = '属于重度 4K/大流量用户，建议选择 1TB 旗舰月付套餐（如快狸天狸 1000GB）。';
+    }
+    document.getElementById('te-tier')!.textContent = tier;
+  }
+  ids.forEach((id) => document.getElementById(id)?.addEventListener('input', estimate));
+</script>

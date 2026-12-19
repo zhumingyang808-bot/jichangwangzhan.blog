@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="全站搜索（品牌、套餐、专题与知识库）- 机场网站"
+  description="使用 Pagefind 离线全文检索引擎搜索机场网站的全部 30 家品牌档案、6 大榜单、20 篇选购专题与 15 篇知识库文章。"
+  canonical="/search/"
+  noindex={true}
+  pagefindIgnore={true}
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '全站搜索' }]} />
+
+    <header class="page-header">
+      <span class="kicker">PAGEFIND SEARCH · 全站全文检索</span>
+      <h1>全站信息检索中心</h1>
+      <p class="lead">支持中文品牌名、优惠码、协议、客户端名称及故障报错词快速检索。</p>
+    </header>
+
+    <div class="card search-shell">
+      <div id="pagefind-search"></div>
+    </div>
+  </div>
+</BaseLayout>
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+<style>
+  .page-wrap { padding: 28px 20px 52px; }
+  .page-header { margin-bottom: 20px; }
+  .page-header h1 { margin: 10px 0 8px; font-size: clamp(24px, 3vw, 32px); }
+  .lead { margin: 0; color: var(--ink-secondary); }
+  .search-shell { padding: 20px; }
+  :root {
+    --pagefind-ui-primary: #e85d04;
+    --pagefind-ui-text: #161618;
+    --pagefind-ui-background: #ffffff;
+    --pagefind-ui-border: #c7c0b3;
+    --pagefind-ui-tag: #f2eee6;
+    --pagefind-ui-font: var(--font-sans);
+  }
+</style>
+
+<script is:inline>
+  window.addEventListener('DOMContentLoaded', () => {
+    const script = document.createElement('script');
+    script.src = '/pagefind/pagefind-ui.js';
+    script.onload = () => {
+      if (window.PagefindUI) {
+        const ui = new window.PagefindUI({
+          element: '#pagefind-search',
+          showSubResults: true,
+          showImages: false,
+          translations: {
+            placeholder: '输入品牌、优惠码、协议或客户端名称...',
+            zero_results: '未找到与“[SEARCH_TERM]”相关的档案或文章，请尝试更换关键词。',
+            clear_search: '清空',
+          },
+        });
+        const q = new URLSearchParams(window.location.search).get('q');
+        if (q) {
+          ui.triggerSearch(q);
+        }
+      }
+    };
+    script.onerror = () => {
+      const container = document.getElementById('pagefind-search');
+      if (container) {
+        container.innerHTML =
+          '<p>本地开发预览尚未生成 Pagefind 索引，请先执行构建后再使用全文检索，或前往 <a href="/airports/">机场大全</a> 筛选。</p>';
+      }
+    };
+    document.body.appendChild(script);
+  });
+</script>

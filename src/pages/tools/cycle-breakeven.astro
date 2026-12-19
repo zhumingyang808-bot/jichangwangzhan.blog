@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="月付 vs 年付 vs 永久不限时回本计算器 - 机场网站"
+  description="输入您每月的实际流量消耗，对比月付、年付与一次性永久流量包在不同使用月数下的总开销，找出最省钱方案。"
+  canonical="/tools/cycle-breakeven/"
+>
+  <div class="container page-wrap">
+    <Breadcrumb
+      items={[
+        { label: '首页', href: '/' },
+        { label: '实用工具', href: '/tools/' },
+        { label: '周期回本计算器' },
+      ]}
+    />
+
+    <header class="page-header">
+      <span class="kicker">TOOL 02 · 周期对比</span>
+      <h1>月付 vs 年付 vs 永久不限时回本计算器</h1>
+      <p class="lead">按真实每月消耗量，对比三种付费方式在 12 个月和 24 个月内的总支出。</p>
+    </header>
+
+    <div class="tool-layout">
+      <div class="card tool-panel">
+        <div class="form-group">
+          <label for="cb-usage">您每月实际消耗流量（GB）</label>
+          <input id="cb-usage" type="number" min="1" step="1" value="25" />
+        </div>
+        <div class="form-group">
+          <label for="cb-month-price">对比月付套餐价格（元/月）</label>
+          <input id="cb-month-price" type="number" min="1" step="0.1" value="17.6" />
+        </div>
+        <div class="form-group">
+          <label for="cb-year-price">对比年付套餐价格（元/年）</label>
+          <input id="cb-year-price" type="number" min="1" step="1" value="96" />
+        </div>
+        <div class="form-group">
+          <label for="cb-once-price">对比永久包价格（元/一次性）</label>
+          <input id="cb-once-price" type="number" min="1" step="1" value="147" />
+        </div>
+        <div class="form-group">
+          <label for="cb-once-gb">永久包总流量（GB）</label>
+          <input id="cb-once-gb" type="number" min="1" step="1" value="247" />
+        </div>
+      </div>
+
+      <div class="card result-panel">
+        <h2>12 个月与回本测算</h2>
+        <div class="result-grid">
+          <div class="res-box">
+            <span>连续月付 12 个月总支出</span>
+            <strong id="cb-12m" class="mono">¥211.20</strong>
+          </div>
+          <div class="res-box">
+            <span>年付方案 12 个月总支出</span>
+            <strong id="cb-12y" class="mono">¥96.00</strong>
+          </div>
+          <div class="res-box">
+            <span>永久包预计可用月数</span>
+            <strong id="cb-months" class="mono">9.9 个月</strong>
+          </div>
+          <div class="res-box">
+            <span>永久包折合月均花费</span>
+            <strong id="cb-once-m" class="mono">¥14.88 / 月</strong>
+          </div>
+        </div>
+        <p id="cb-advice" class="advice-box">
+          当前用量下，年付方案比连续月付每年节省 ¥115.20；若每月用量低于 15GB，永久不限时包可覆盖 16 个月以上。
+        </p>
+        <div class="tool-next-links">
+          <a href="/rankings/annual-value/" class="btn btn-outline btn-sm">年付省钱榜</a>
+          <a href="/rankings/pay-as-you-go/" class="btn btn-primary btn-sm">永久不限时榜</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding: 28px 20px 52px; }
+  .page-header { margin-bottom: 24px; }
+  .page-header h1 { margin: 10px 0 8px; font-size: clamp(24px, 3vw, 32px); }
+  .lead { margin: 0; color: var(--ink-secondary); }
+  .tool-layout { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  @media (min-width: 820px) { .tool-layout { grid-template-columns: 1fr 1.2fr; } }
+  .tool-panel, .result-panel { padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+  .form-group input { min-height: 42px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-size: 15px; }
+  .result-panel h2 { margin: 0; font-size: 18px; }
+  .result-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 520px) { .result-grid { grid-template-columns: 1fr 1fr; } }
+  .res-box { padding: 14px; background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); display: flex; flex-direction: column; gap: 4px; }
+  .res-box span { font-size: 12px; color: var(--ink-muted); }
+  .res-box strong { font-size: 18px; color: var(--accent-orange-hover); }
+  .advice-box { margin: 0; padding: 12px 14px; background: var(--accent-orange-soft); border-radius: var(--radius-sm); font-size: 14px; color: var(--ink-primary); }
+  .tool-next-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+</style>
+
+<script>
+  const ids = ['cb-usage', 'cb-month-price', 'cb-year-price', 'cb-once-price', 'cb-once-gb'];
+  function recalc() {
+    const usage = parseFloat((document.getElementById('cb-usage') as HTMLInputElement).value || '0');
+    const mp = parseFloat((document.getElementById('cb-month-price') as HTMLInputElement).value || '0');
+    const yp = parseFloat((document.getElementById('cb-year-price') as HTMLInputElement).value || '0');
+    const op = parseFloat((document.getElementById('cb-once-price') as HTMLInputElement).value || '0');
+    const ogb = parseFloat((document.getElementById('cb-once-gb') as HTMLInputElement).value || '0');
+    if (usage <= 0 || ogb <= 0) return;
+
+    const totalM12 = mp * 12;
+    const monthsOnce = ogb / usage;
+    const onceMonthlyEq = op / monthsOnce;
+
+    document.getElementById('cb-12m')!.textContent = `¥${totalM12.toFixed(2)}`;
+    document.getElementById('cb-12y')!.textContent = `¥${yp.toFixed(2)}`;
+    document.getElementById('cb-months')!.textContent = `${monthsOnce.toFixed(1)} 个月`;
+    document.getElementById('cb-once-m')!.textContent = `¥${onceMonthlyEq.toFixed(2)} / 月`;
+
+    const yearMonthly = yp / 12;
+    let msg = `年付折合 ¥${yearMonthly.toFixed(2)}/月，永久包折合 ¥${onceMonthlyEq.toFixed(2)}/月。`;
+    if (onceMonthlyEq < yearMonthly && onceMonthlyEq < mp) {
+      msg += ' 在当前低频用量下，一次性永久包月均成本最低。';
+    } else if (yearMonthly <= mp) {
+      msg += ` 若您长期使用，年付比连续月付每年节省 ¥${(totalM12 - yp).toFixed(2)}。`;
+    } else {
+      msg += ' 当前参数下月付更灵活。';
+    }
+    document.getElementById('cb-advice')!.textContent = msg;
+  }
+  ids.forEach((id) => document.getElementById(id)?.addEventListener('input', recalc));
+</script>

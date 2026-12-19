@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="商业推广披露与链接关系声明 - 机场网站"
+  description="说明机场网站（jichangwangzhan.blog）的商业推广链接标识规范、rel 属性说明及读者权益保护。"
+  canonical="/disclosure/"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '推广披露' }]} />
+
+    <article class="card doc-card prose">
+      <span class="kicker">DISCLOSURE · 商业披露</span>
+      <h1>商业推广与链接关系披露</h1>
+      <p>
+        为维持网站服务器运维、数据核验与工具开发，机场网站部分指向外部机场官网的注册、购买及订阅入口包含推荐邀请参数（Affiliate Link）。
+      </p>
+      <h2>链接属性与透明度承诺</h2>
+      <ul>
+        <li>站内所有商业推广入口统一使用 <code>target="_blank"</code> 与 <code>rel="sponsored nofollow noopener noreferrer"</code>，清晰向用户与搜索引擎标明赞助/推广关系。</li>
+        <li>本站不通过中间跳转页劫持用户点击，完整保留服务商原始域名与优惠邀请参数。</li>
+        <li>普通技术文档、开源客户端仓库与百科参考链接不添加商业推广标识。</li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding: 28px 20px 52px; }
+  .doc-card { padding: 28px; max-width: 860px; margin: 0 auto; }
+  .doc-card h1 { margin: 10px 0 16px; font-size: clamp(24px, 3vw, 32px); }
+</style>

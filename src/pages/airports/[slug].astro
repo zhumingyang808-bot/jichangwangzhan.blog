@@ -1,0 +1,475 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import {
+  ALL_BRANDS,
+  formatPrice,
+  getCycleLabel,
+  getMonthlyEquivalent,
+  getUnitPricePerGb,
+  type BrandRecord,
+} from '../../data/brands';
+import { SITE_CONFIG } from '../../data/site';
+
+export function getStaticPaths() {
+  return ALL_BRANDS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: BrandRecord;
+}
+
+const { brand } = Astro.props;
+
+const cycleOrder = ['monthly', 'yearly', 'one-time', 'custom'] as const;
+const orderedPlans = [...brand.plans].sort(
+  (a, b) => cycleOrder.indexOf(a.cycle) - cycleOrder.indexOf(b.cycle)
+);
+
+const peerBrands = ALL_BRANDS.filter((b) => b.slug !== brand.slug).slice(0, 4);
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: `${brand.name}机场档案：套餐价格、优惠码与核验资料`,
+  description: brand.tagline,
+  datePublished: brand.verifiedDate,
+  dateModified: brand.verifiedDate,
+  author: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.name,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.name,
+  },
+  mainEntityOfPage: `${SITE_CONFIG.domain}/airports/${brand.slug}/`,
+};
+---
+
+<BaseLayout
+  title={`${brand.name}机场档案：套餐价格、优惠码、线路与官网入口 - 机场网站`}
+  description={`${brand.name}机场独立数据档案：入门价格 ${formatPrice(brand.entryPrice)}（${getCycleLabel(brand.entryCycle)}），${brand.couponCode ? `优惠码 ${brand.couponCode}，` : ''}涵盖完整套餐规格、重置规则、线路与价格历史。`}
+  canonical={`/airports/${brand.slug}/`}
+  ogType="article"
+  pubDate={brand.verifiedDate}
+  updatedDate={brand.verifiedDate}
+  jsonLd={articleJsonLd}
+>
+  <div class="container dossier-wrap">
+    <Breadcrumb
+      items={[
+        { label: '首页', href: '/' },
+        { label: '机场大全', href: '/airports/' },
+        { label: brand.name },
+      ]}
+    />
+
+    <header class="dossier-hero card">
+      <div class="dossier-hero-main">
+        <div class="dossier-badges">
+          <span class="badge badge-dark mono">档案编号 #{String(brand.rank).padStart(2, '0')}</span>
+          {brand.isTopSix && <span class="badge badge-orange">编辑推荐前六</span>}
+          <span class="badge badge-ok">核验日期：{brand.verifiedDate}</span>
+        </div>
+        <h1>{brand.name}机场档案与套餐核验</h1>
+        <p class="dossier-tagline">{brand.tagline}</p>
+
+        <div class="dossier-actions">
+          <AffiliateLink href={brand.affiliateUrl} brandName={brand.name} class="btn btn-primary">
+            前往 {brand.name} 官网注册
+          </AffiliateLink>
+          <a href={`/compare/?brands=${brand.slug},kuaili`} class="btn btn-outline">
+            加入横向对比
+          </a>
+        </div>
+      </div>
+
+      <div class="dossier-summary-box">
+        <div class="summary-row">
+          <span>入门方案</span>
+          <strong class="mono">
+            {formatPrice(brand.entryPrice)} / {getCycleLabel(brand.entryCycle)}
+          </strong>
+        </div>
+        <div class="summary-row">
+          <span>入门流量</span>
+          <strong class="mono">{brand.entryTrafficGb > 0 ? `${brand.entryTrafficGb} GB` : '以官网方案为准'}</strong>
+        </div>
+        <div class="summary-row">
+          <span>专属优惠码</span>
+          <strong>
+            {brand.couponCode ? (
+              <code class="coupon-pill mono">{brand.couponCode}</code>
+            ) : (
+              '暂无公开优惠码'
+            )}
+          </strong>
+        </div>
+        <div class="summary-row">
+          <span>开业时间</span>
+          <strong class="mono">{brand.established}</strong>
+        </div>
+        <div class="summary-row">
+          <span>资料来源</span>
+          <strong>{brand.source}</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="dossier-section">
+      <h2>一、核心技术与服务规格</h2>
+      <div class="spec-grid">
+        <div class="spec-item card">
+          <span class="spec-label">线路架构</span>
+          <strong>{brand.lineType}</strong>
+        </div>
+        <div class="spec-item card">
+          <span class="spec-label">支持协议</span>
+          <strong>{brand.protocols.join(' / ')}</strong>
+        </div>
+        <div class="spec-item card">
+          <span class="spec-label">节点覆盖</span>
+          <strong>{brand.nodeCount}（{brand.regions.slice(0, 5).join('、')}等）</strong>
+        </div>
+        <div class="spec-item card">
+          <span class="spec-label">设备限制</span>
+          <strong>{brand.deviceLimit}</strong>
+        </div>
+        <div class="spec-item card">
+          <span class="spec-label">流媒体解锁</span>
+          <strong>{brand.streamingSupport}</strong>
+        </div>
+        <div class="spec-item card">
+          <span class="spec-label">AI 工具访问</span>
+          <strong>{brand.aiSupport}</strong>
+        </div>
+      </div>
+
+      <div class="highlights-box card">
+        <h3>档案重点特征</h3>
+        <ul>
+          {brand.highlights.map((h) => (
+            <li>{h}</li>
+          ))}
+        </ul>
+        <p class="coupon-note">
+          <strong>优惠说明：</strong>{brand.couponNote}
+        </p>
+      </div>
+    </section>
+
+    <section class="dossier-section">
+      <h2>二、套餐价格与计费周期明细</h2>
+      <p class="section-note">
+        按「月付 → 年付 → 一次性不限时」固定顺序展示。年付套餐同时列出实付年费与月均折算；永久不限时包按总流量单独计算单 GB 成本。
+      </p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>套餐名称</th>
+              <th>计费周期</th>
+              <th>实付参考价</th>
+              <th>流量配额</th>
+              <th>单 GB 成本</th>
+              <th>重置与有效期规则</th>
+              <th>倍率 / 设备</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {orderedPlans.map((plan) => {
+              const unit = getUnitPricePerGb(plan);
+              const monthlyEq = getMonthlyEquivalent(plan);
+              return (
+                <tr>
+                  <td>
+                    <strong>{plan.name}</strong>
+                    <span class="plan-note">{plan.note}</span>
+                  </td>
+                  <td>
+                    <span class="badge">{getCycleLabel(plan.cycle)}</span>
+                  </td>
+                  <td class="mono">
+                    <strong>{formatPrice(plan.price)}</strong>
+                    {plan.originalPrice !== plan.price && (
+                      <span class="orig-price">原价 {formatPrice(plan.originalPrice)}</span>
+                    )}
+                    {plan.cycle === 'yearly' && monthlyEq && (
+                      <span class="plan-note">月均 ¥{monthlyEq.toFixed(2)}</span>
+                    )}
+                  </td>
+                  <td class="mono">{plan.trafficGb > 0 ? `${plan.trafficGb} GB` : '以官网为准'}</td>
+                  <td class="mono">{unit !== null ? `¥${unit.toFixed(2)}/GB` : '—'}</td>
+                  <td>{plan.resetRule}</td>
+                  <td>
+                    {plan.multiplier} / {plan.deviceLimit}
+                  </td>
+                  <td>
+                    <AffiliateLink href={brand.affiliateUrl} brandName={brand.name} class="btn btn-primary btn-sm">
+                      购买入口
+                    </AffiliateLink>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="dossier-section two-col-section">
+      <div class="card sub-panel">
+        <h2>三、适配客户端与导入建议</h2>
+        <p>该品牌支持通用订阅链接导入，以下客户端可配合使用：</p>
+        <div class="client-tags">
+          {brand.clients.map((c) => (
+            <span class="badge badge-dark">{c}</span>
+          ))}
+        </div>
+        <p class="panel-link">
+          查看导入教程：<a href="/knowledge/clash-verge-rev-guide/">Clash Verge Rev 订阅导入与规则配置</a> ·{' '}
+          <a href="/knowledge/shadowrocket-ios-setup/">Shadowrocket iOS 使用指南</a>
+        </p>
+      </div>
+
+      <div class="card sub-panel">
+        <h2>四、价格与资料变更记录</h2>
+        <ul class="history-list">
+          {brand.priceHistory.map((item) => (
+            <li>
+              <time class="mono">{item.date}</time>
+              <strong>{item.event}</strong>
+              <span>{item.note}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="panel-link">
+          <a href="/price-history/">查看全站机场价格历史档案 →</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="dossier-section">
+      <h2>五、同站其他可对比品牌</h2>
+      <div class="peer-grid">
+        {peerBrands.map((peer) => (
+          <a href={`/airports/${peer.slug}/`} class="peer-card card">
+            <span class="mono">#{String(peer.rank).padStart(2, '0')}</span>
+            <strong>{peer.name}</strong>
+            <span class="mono">{formatPrice(peer.entryPrice)} / {getCycleLabel(peer.entryCycle)}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .dossier-wrap {
+    padding: 28px 20px 52px;
+  }
+  .dossier-hero {
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+  @media (min-width: 900px) {
+    .dossier-hero {
+      grid-template-columns: 1.5fr 1fr;
+    }
+  }
+  .dossier-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .dossier-hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(24px, 3vw, 32px);
+  }
+  .dossier-tagline {
+    margin: 0 0 18px;
+    color: var(--ink-secondary);
+  }
+  .dossier-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .dossier-summary-box {
+    background: var(--bg-paper);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .summary-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .summary-row span {
+    color: var(--ink-muted);
+  }
+  .coupon-pill {
+    padding: 2px 8px;
+    background: var(--accent-orange-soft);
+    color: var(--accent-orange-hover);
+    border-radius: var(--radius-sm);
+  }
+  .dossier-section {
+    margin-bottom: 36px;
+  }
+  .dossier-section h2 {
+    font-size: 22px;
+    margin: 0 0 14px;
+  }
+  .section-note {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: var(--ink-secondary);
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (min-width: 640px) {
+    .spec-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 960px) {
+    .spec-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .spec-item {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .spec-label {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .highlights-box {
+    padding: 18px 20px;
+  }
+  .highlights-box h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+  }
+  .highlights-box ul {
+    margin: 0 0 12px;
+    padding-left: 18px;
+  }
+  .highlights-box li {
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+  .coupon-note {
+    margin: 0;
+    font-size: 14px;
+    color: var(--accent-orange-hover);
+  }
+  .plan-note {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+  .orig-price {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-decoration: line-through;
+  }
+  .two-col-section {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  @media (min-width: 768px) {
+    .two-col-section {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .sub-panel {
+    padding: 20px;
+  }
+  .sub-panel h2 {
+    font-size: 18px;
+    margin-top: 0;
+  }
+  .client-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .panel-link {
+    margin: 12px 0 0;
+    font-size: 13px;
+  }
+  .panel-link a {
+    color: var(--accent-orange-hover);
+    font-weight: 600;
+  }
+  .history-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .history-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    background: var(--bg-paper);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+  }
+  .history-list time {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .peer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .peer-card {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .peer-card:hover {
+    border-color: var(--accent-orange);
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+
+const LOGS = [
+  {
+    date: '2026-12-18',
+    version: 'v1.0.0',
+    title: '旗舰门户首期上线就绪',
+    items: [
+      '完成 30 家机场品牌独立档案与 39 档结构化套餐入库。',
+      '上线 6 个多维分类排行榜与多品牌同屏横向对比工具。',
+      '上线 4 款流量与套餐成本计算工具（每 GB 单价、周期回本、月度用量估算、倍率换算）。',
+      '完成 20 篇原创选购专题与 15 篇技术知识库文章发布，接入 Pagefind 全站检索与 Bing SEO 结构化数据。',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="全站更新记录与版本日志 - 机场网站"
+  description="记录机场网站（jichangwangzhan.blog）的品牌数据库扩容、工具上线与资料复核历史。"
+  canonical="/changelog/"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '更新记录' }]} />
+
+    <div class="card doc-card">
+      <span class="kicker">CHANGELOG · 更新日志</span>
+      <h1>全站数据与工程更新记录</h1>
+      <div class="log-list">
+        {LOGS.map((log) => (
+          <section class="log-entry">
+            <div class="log-head">
+              <span class="badge badge-orange mono">{log.version}</span>
+              <time class="mono">{log.date}</time>
+            </div>
+            <h2>{log.title}</h2>
+            <ul>
+              {log.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding: 28px 20px 52px; }
+  .doc-card { padding: 28px; max-width: 860px; margin: 0 auto; }
+  .doc-card h1 { margin: 10px 0 24px; font-size: clamp(24px, 3vw, 32px); }
+  .log-entry { padding: 18px; background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); }
+  .log-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; color: var(--ink-muted); }
+  .log-entry h2 { margin: 0 0 10px; font-size: 19px; }
+  .log-entry ul { margin: 0; padding-left: 18px; }
+  .log-entry li { margin-bottom: 6px; font-size: 14px; color: var(--ink-secondary); }
+</style>

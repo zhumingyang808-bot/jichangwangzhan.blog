@@ -1,0 +1,163 @@
+---
+import { FOOTER_COLUMNS, SITE_CONFIG } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-col footer-brand-col">
+      <div class="footer-brand-head">
+        <span class="brand-mark-sm" aria-hidden="true">JW</span>
+        <strong>{FOOTER_COLUMNS.brand.title}</strong>
+      </div>
+      <p class="footer-summary">{FOOTER_COLUMNS.brand.summary}</p>
+      <p class="footer-contact mono">
+        联系邮箱：<a href={`mailto:${FOOTER_COLUMNS.brand.contact}`}>{FOOTER_COLUMNS.brand.contact}</a>
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">核心数据库与栏目</h2>
+      <ul class="footer-links">
+        {FOOTER_COLUMNS.explore.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">核验治理与站点政策</h2>
+      <ul class="footer-links">
+        {FOOTER_COLUMNS.governance.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>
+        © {SITE_CONFIG.establishedYear} {SITE_CONFIG.name}（{SITE_CONFIG.englishName}）. 站内商业推广入口均标注
+        <code class="mono">rel="sponsored nofollow noopener noreferrer"</code>.
+      </p>
+      <div class="footer-bottom-links">
+        <a href="/rss.xml">RSS 订阅</a>
+        <a href="/search/">站内搜索</a>
+        <a href="/disclosure/">推广披露</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--bg-dark);
+    color: #d6d3cb;
+    border-top: 3px solid var(--accent-orange);
+    margin-top: 64px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-top: 48px;
+    padding-bottom: 40px;
+  }
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 40px;
+    }
+  }
+  .footer-brand-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+  .brand-mark-sm {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    background-color: var(--accent-orange);
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 12px;
+    border-radius: var(--radius-sm);
+  }
+  .footer-summary {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #b4b0a7;
+    margin: 0 0 12px;
+  }
+  .footer-contact {
+    font-size: 13px;
+    color: #d6d3cb;
+    margin: 0;
+  }
+  .footer-contact a:hover {
+    color: var(--accent-orange);
+  }
+  .footer-heading {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #ffffff;
+    margin: 0 0 14px;
+  }
+  .footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .footer-links a {
+    font-size: 14px;
+    color: #b4b0a7;
+    display: inline-block;
+    padding: 2px 0;
+  }
+  .footer-links a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+  .footer-bottom {
+    border-top: 1px solid #2b2c30;
+    padding: 18px 0;
+    font-size: 12px;
+    color: #9e9b93;
+  }
+  .footer-bottom-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  @media (min-width: 768px) {
+    .footer-bottom-inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+  .footer-bottom p {
+    margin: 0;
+  }
+  .footer-bottom-links {
+    display: flex;
+    gap: 16px;
+  }
+  .footer-bottom-links a:hover {
+    color: #ffffff;
+  }
+</style>

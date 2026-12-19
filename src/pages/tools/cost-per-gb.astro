@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="每 GB 流量真实成本计算器 - 机场网站"
+  description="计算任意机场月付、年付或一次性流量包的每 GB 真实单价与月均开销，快速判断套餐性价比。"
+  canonical="/tools/cost-per-gb/"
+>
+  <div class="container page-wrap">
+    <Breadcrumb
+      items={[
+        { label: '首页', href: '/' },
+        { label: '实用工具', href: '/tools/' },
+        { label: '每 GB 成本计算器' },
+      ]}
+    />
+
+    <header class="page-header">
+      <span class="kicker">TOOL 01 · 单价核算</span>
+      <h1>每 GB 流量真实成本计算器</h1>
+      <p class="lead">输入套餐实付价格、付款周期与流量配额，立即计算每 GB 成本与月均花费。</p>
+    </header>
+
+    <div class="tool-layout">
+      <div class="card tool-panel">
+        <div class="form-group">
+          <label for="cpg-price">实付金额（元 / RMB）</label>
+          <input id="cpg-price" type="number" min="0" step="0.1" value="17.6" />
+        </div>
+        <div class="form-group">
+          <label for="cpg-cycle">计费周期</label>
+          <select id="cpg-cycle">
+            <option value="1">月付（1 个月）</option>
+            <option value="3">季付（3 个月）</option>
+            <option value="6">半年付（6 个月）</option>
+            <option value="12">年付（12 个月，按月重置流量）</option>
+            <option value="once">一次性不限时（总流量）</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cpg-gb">单月流量 / 一次性总流量（GB）</label>
+          <input id="cpg-gb" type="number" min="1" step="1" value="150" />
+        </div>
+      </div>
+
+      <div class="card result-panel">
+        <h2>测算结果</h2>
+        <div class="result-grid">
+          <div class="res-box">
+            <span>每 GB 流量成本</span>
+            <strong id="cpg-unit" class="mono">¥0.117 / GB</strong>
+          </div>
+          <div class="res-box">
+            <span>月均实付花费</span>
+            <strong id="cpg-monthly" class="mono">¥17.60 / 月</strong>
+          </div>
+          <div class="res-box">
+            <span>周期总可用流量</span>
+            <strong id="cpg-total-gb" class="mono">150 GB</strong>
+          </div>
+          <div class="res-box">
+            <span>性价比区间参考</span>
+            <strong id="cpg-tier">高性价比月付档（≤ ¥0.15/GB）</strong>
+          </div>
+        </div>
+        <div class="tool-next-links">
+          <a href="/plans/" class="btn btn-outline btn-sm">查看全站套餐单价库</a>
+          <a href="/rankings/budget-monthly/" class="btn btn-primary btn-sm">查看性价比月付榜</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap { padding: 28px 20px 52px; }
+  .page-header { margin-bottom: 24px; }
+  .page-header h1 { margin: 10px 0 8px; font-size: clamp(24px, 3vw, 32px); }
+  .lead { margin: 0; color: var(--ink-secondary); }
+  .tool-layout { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  @media (min-width: 820px) { .tool-layout { grid-template-columns: 1fr 1.2fr; } }
+  .tool-panel, .result-panel { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+  .form-group input, .form-group select { min-height: 44px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-size: 15px; }
+  .result-panel h2 { margin: 0; font-size: 18px; }
+  .result-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 520px) { .result-grid { grid-template-columns: 1fr 1fr; } }
+  .res-box { padding: 14px; background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); display: flex; flex-direction: column; gap: 4px; }
+  .res-box span { font-size: 12px; color: var(--ink-muted); }
+  .res-box strong { font-size: 18px; color: var(--accent-orange-hover); }
+  .tool-next-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+</style>
+
+<script>
+  const pEl = document.getElementById('cpg-price') as HTMLInputElement | null;
+  const cEl = document.getElementById('cpg-cycle') as HTMLSelectElement | null;
+  const gEl = document.getElementById('cpg-gb') as HTMLInputElement | null;
+  const uOut = document.getElementById('cpg-unit');
+  const mOut = document.getElementById('cpg-monthly');
+  const tOut = document.getElementById('cpg-total-gb');
+  const tierOut = document.getElementById('cpg-tier');
+
+  function calc() {
+    const p = parseFloat(pEl?.value || '0');
+    const gb = parseFloat(gEl?.value || '0');
+    const cyc = cEl?.value || '1';
+    if (!Number.isFinite(p) || !Number.isFinite(gb) || gb <= 0) return;
+
+    const months = cyc === 'once' ? 1 : parseInt(cyc, 10);
+    const totalGb = cyc === 'once' ? gb : gb * months;
+    const unit = p / totalGb;
+    const monthly = cyc === 'once' ? null : p / months;
+
+    if (uOut) uOut.textContent = `¥${unit.toFixed(3)} / GB`;
+    if (mOut) mOut.textContent = monthly !== null ? `¥${monthly.toFixed(2)} / 月` : '一次性买断';
+    if (tOut) tOut.textContent = `${totalGb} GB`;
+    if (tierOut) {
+      if (cyc === 'once') {
+        tierOut.textContent = unit <= 0.65 ? '常规永久备用包区间' : '高单价永久储备';
+      } else if (unit <= 0.15) {
+        tierOut.textContent = '高性价比月付档（≤ ¥0.15/GB）';
+      } else if (unit <= 0.25) {
+        tierOut.textContent = '标准均衡档（¥0.15–¥0.25/GB）';
+      } else {
+        tierOut.textContent = '精品/小流量高单价档';
+      }
+    }
+  }
+  pEl?.addEventListener('input', calc);
+  cEl?.addEventListener('change', calc);
+  gEl?.addEventListener('input', calc);
+</script>

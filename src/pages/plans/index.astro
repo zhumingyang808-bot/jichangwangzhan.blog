@@ -1,0 +1,193 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import { ALL_PLANS, formatPrice, getCycleLabel } from '../../data/brands';
+---
+
+<BaseLayout
+  title="机场套餐价格数据库（全站套餐与每 GB 单价检索）- 机场网站"
+  description="汇总 30 家机场全部在售套餐的价格、流量配额、计费周期、每 GB 单价与重置规则，支持按月付、年付及永久不限时分类筛选排序。"
+  canonical="/plans/"
+>
+  <div class="container page-wrap">
+    <Breadcrumb items={[{ label: '首页', href: '/' }, { label: '套餐价格数据库' }]} />
+
+    <header class="page-header">
+      <span class="kicker">PLAN DATABASE · 全站套餐账本</span>
+      <h1>机场套餐价格数据库（{ALL_PLANS.length} 档方案）</h1>
+      <p class="lead">
+        所有套餐均从品牌核心数据表自动展开，区分月付、年付（附月均折算）与一次性不限时流量包，避免跨周期混排误导。
+      </p>
+    </header>
+
+    <div class="filter-bar card">
+      <input id="pl-q" type="search" placeholder="搜索品牌、套餐名或备注..." />
+      <select id="pl-cycle" aria-label="按计费周期筛选">
+        <option value="all">全部周期</option>
+        <option value="monthly">月付套餐</option>
+        <option value="yearly">年付套餐</option>
+        <option value="one-time">一次性不限时</option>
+        <option value="custom">定制方案</option>
+      </select>
+      <select id="pl-sort" aria-label="排序方式">
+        <option value="rank">按品牌档案序</option>
+        <option value="price-asc">价格从低到高</option>
+        <option value="unit-asc">每 GB 单价从低到高</option>
+      </select>
+      <span id="pl-count" class="mono count-text">{ALL_PLANS.length} 档套餐</span>
+    </div>
+
+    <div class="table-scroll">
+      <table class="data-table" id="plans-table">
+        <thead>
+          <tr>
+            <th>品牌</th>
+            <th>套餐名称</th>
+            <th>周期</th>
+            <th>实付参考价</th>
+            <th>流量</th>
+            <th>单 GB 成本</th>
+            <th>优惠码</th>
+            <th>入口</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ALL_PLANS.map((plan) => (
+            <tr
+              data-cycle={plan.cycle}
+              data-price={plan.price}
+              data-unit={plan.unitPricePerGb ?? 999}
+              data-rank={plan.brandRank}
+              data-search={`${plan.brandName} ${plan.name} ${plan.note} ${plan.couponCode}`.toLowerCase()}
+            >
+              <td>
+                <a href={`/airports/${plan.brandSlug}/`} class="brand-link">
+                  <strong>{plan.brandName}</strong>
+                </a>
+              </td>
+              <td>
+                <strong>{plan.name}</strong>
+                <span class="sub-note">{plan.resetRule}</span>
+              </td>
+              <td><span class="badge">{getCycleLabel(plan.cycle)}</span></td>
+              <td class="mono">
+                <strong>{formatPrice(plan.price)}</strong>
+                {plan.monthlyEquivalent !== null && plan.cycle === 'yearly' && (
+                  <span class="sub-note">月均 ¥{plan.monthlyEquivalent.toFixed(2)}</span>
+                )}
+              </td>
+              <td class="mono">{plan.trafficGb > 0 ? `${plan.trafficGb} GB` : '以官网为准'}</td>
+              <td class="mono">{plan.unitPricePerGb !== null ? `¥${plan.unitPricePerGb.toFixed(2)}/GB` : '—'}</td>
+              <td>
+                {plan.couponCode ? <code class="coupon-pill mono">{plan.couponCode}</code> : '—'}
+              </td>
+              <td>
+                <AffiliateLink href={plan.affiliateUrl} brandName={plan.brandName} class="btn btn-primary btn-sm">
+                  官网
+                </AffiliateLink>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-wrap {
+    padding: 28px 20px 52px;
+  }
+  .page-header {
+    margin-bottom: 22px;
+  }
+  .page-header h1 {
+    margin: 10px 0 8px;
+    font-size: clamp(24px, 3vw, 34px);
+  }
+  .lead {
+    margin: 0;
+    color: var(--ink-secondary);
+  }
+  .filter-bar {
+    padding: 16px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .filter-bar input,
+  .filter-bar select {
+    min-height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-paper);
+  }
+  .filter-bar input {
+    flex: 1 1 220px;
+  }
+  .count-text {
+    margin-left: auto;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .brand-link:hover {
+    color: var(--accent-orange-hover);
+    text-decoration: underline;
+  }
+  .sub-note {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .coupon-pill {
+    padding: 2px 6px;
+    background: var(--accent-orange-soft);
+    color: var(--accent-orange-hover);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  const qEl = document.getElementById('pl-q') as HTMLInputElement | null;
+  const cEl = document.getElementById('pl-cycle') as HTMLSelectElement | null;
+  const sEl = document.getElementById('pl-sort') as HTMLSelectElement | null;
+  const countEl = document.getElementById('pl-count');
+  const tbody = document.querySelector<HTMLTableSectionElement>('#plans-table tbody');
+  const rows = Array.from(tbody?.querySelectorAll<HTMLTableRowElement>('tr') || []);
+
+  function updatePlans() {
+    const q = (qEl?.value || '').trim().toLowerCase();
+    const cyc = cEl?.value || 'all';
+    const sortBy = sEl?.value || 'rank';
+
+    const sorted = [...rows].sort((a, b) => {
+      if (sortBy === 'price-asc') {
+        return parseFloat(a.dataset.price || '0') - parseFloat(b.dataset.price || '0');
+      }
+      if (sortBy === 'unit-asc') {
+        return parseFloat(a.dataset.unit || '999') - parseFloat(b.dataset.unit || '999');
+      }
+      return parseInt(a.dataset.rank || '99', 10) - parseInt(b.dataset.rank || '99', 10);
+    });
+
+    let visibleCount = 0;
+    sorted.forEach((row) => {
+      const okQ = !q || (row.dataset.search || '').includes(q);
+      const okC = cyc === 'all' || row.dataset.cycle === cyc;
+      row.hidden = !(okQ && okC);
+      if (okQ && okC) visibleCount += 1;
+      tbody?.appendChild(row);
+    });
+
+    if (countEl) countEl.textContent = `${visibleCount} 档套餐`;
+  }
+
+  qEl?.addEventListener('input', updatePlans);
+  cEl?.addEventListener('change', updatePlans);
+  sEl?.addEventListener('change', updatePlans);
+</script>
