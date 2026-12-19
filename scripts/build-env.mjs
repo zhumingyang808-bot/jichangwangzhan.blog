@@ -5,9 +5,11 @@ const mode = process.argv[2] === 'prod' ? 'prod' : 'preview';
 const isIndexable = mode === 'prod' ? 'true' : 'false';
 const outDir = mode === 'prod' ? 'dist-prod' : 'dist-preview';
 
+const npxCmd = process.platform === 'win32' ? 'npx.cmd' : 'npx';
+
 console.log(`[build-env] Building mode=${mode} PUBLIC_INDEXABLE=${isIndexable} outDir=${outDir}`);
 
-execSync('npx.cmd astro build', {
+execSync(`${npxCmd} astro build`, {
   stdio: 'inherit',
   env: {
     ...process.env,
@@ -16,7 +18,7 @@ execSync('npx.cmd astro build', {
 });
 
 console.log(`[build-env] Generating Pagefind index in ${outDir}/pagefind ...`);
-execSync(`npx.cmd pagefind --site ${outDir}`, {
+execSync(`${npxCmd} pagefind --site ${outDir}`, {
   stdio: 'inherit',
 });
 
